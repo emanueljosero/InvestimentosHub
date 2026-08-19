@@ -695,6 +695,29 @@
         }
 
 
+        .chart-scroll {
+
+            width:100%;
+
+            overflow-x:auto;
+            overflow-y:hidden;
+
+            padding-bottom:4px;
+
+        }
+
+
+        .chart-scroll-inner {
+
+            position:relative;
+
+            height:310px;
+
+            min-width:100%;
+
+        }
+
+
         .chart-box-small {
 
             position:relative;
@@ -1763,8 +1786,16 @@
                 </div>
 
                 <div class="panel-body">
-                    <div class="chart-box">
-                        <canvas id="chartMes"></canvas>
+                    <div
+                        class="chart-scroll"
+                        id="chartMesScroll"
+                    >
+                        <div
+                            class="chart-scroll-inner"
+                            id="chartMesInner"
+                        >
+                            <canvas id="chartMes"></canvas>
+                        </div>
                     </div>
                 </div>
 
@@ -3662,7 +3693,11 @@
         select.innerHTML =
             `
                 <option value="TODOS">
-                    Todos · comparação móvel
+                    Últimos 13 meses
+                </option>
+
+                <option value="TODO_PERIODO">
+                    Todo o período
                 </option>
             ` +
             anos
@@ -3724,6 +3759,70 @@
 
             }
 
+        } else if (
+            filtro ===
+            "TODO_PERIODO"
+        ) {
+
+            const chavesComDados =
+                Object.keys(mapa)
+                    .sort();
+
+
+            if (
+                chavesComDados.length
+            ) {
+
+                const [
+                    anoInicial,
+                    mesInicial
+                ] =
+                    chavesComDados[0]
+                        .split("-")
+                        .map(Number);
+
+
+                const hoje =
+                    new Date();
+
+
+                const dataCursor =
+                    new Date(
+                        anoInicial,
+                        mesInicial - 1,
+                        1
+                    );
+
+
+                const dataFinal =
+                    new Date(
+                        hoje.getFullYear(),
+                        hoje.getMonth(),
+                        1
+                    );
+
+
+                while (
+                    dataCursor <=
+                    dataFinal
+                ) {
+
+                    chaves.push(
+                        chaveMes(
+                            dataCursor.getFullYear(),
+                            dataCursor.getMonth() + 1
+                        )
+                    );
+
+
+                    dataCursor.setMonth(
+                        dataCursor.getMonth() + 1
+                    );
+
+                }
+
+            }
+
         } else {
 
             for (
@@ -3740,6 +3839,41 @@
                 );
 
             }
+
+        }
+
+
+        const chartMesInner =
+            document.getElementById(
+                "chartMesInner"
+            );
+
+
+        const chartMesScroll =
+            document.getElementById(
+                "chartMesScroll"
+            );
+
+
+        if (
+            filtro ===
+            "TODO_PERIODO"
+        ) {
+
+            chartMesInner.style.width =
+                Math.max(
+                    chaves.length * 42,
+                    chartMesScroll.clientWidth
+                ) +
+                "px";
+
+        } else {
+
+            chartMesInner.style.width =
+                "100%";
+
+            chartMesScroll.scrollLeft =
+                0;
 
         }
 
