@@ -3,6 +3,12 @@ const cors = require("cors");
 const XLSX = require("xlsx");
 const path = require("path");
 const https = require("https");
+const session = require("express-session");
+const dotenv = require("dotenv");
+
+dotenv.config({
+    path: path.resolve(__dirname, "../.env")
+});
 
 const app = express();
 
@@ -13,10 +19,11 @@ const PORT = process.env.PORT || 3000;
 // FRONTEND
 // ==========================================
 
-const frontendPath = path.resolve(
-    __dirname,
-    "../frontend"
-);
+const frontendPath =
+    path.resolve(
+        __dirname,
+        "../frontend"
+    );
 
 
 // ==========================================
@@ -28,19 +35,380 @@ const GOOGLE_SHEET_ID =
 
 
 // ==========================================
+// SEGURANÇA
+// ==========================================
+
+const APP_PASSWORD_BASE =
+    process.env.APP_PASSWORD_BASE;
+
+const SESSION_SECRET =
+    process.env.SESSION_SECRET;
+
+
+if (
+    !APP_PASSWORD_BASE ||
+    !SESSION_SECRET
+) {
+
+    console.error(
+        "ERRO: APP_PASSWORD_BASE ou SESSION_SECRET não configurados no .env"
+    );
+
+    process.exit(1);
+
+}
+
+
+// ==========================================
 // CONFIGURAÇÕES
 // ==========================================
 
-app.use(cors());
-app.use(express.json());
-app.use(express.static(frontendPath));
+app.set(
+    "trust proxy",
+    1
+);
+
+app.use(
+    cors({
+        origin: true,
+        credentials: true
+    })
+);
+
+app.use(
+    express.json()
+);
+
+app.use(
+    session({
+        name: "investimentoshub.sid",
+
+        secret:
+            SESSION_SECRET,
+
+        resave:
+            false,
+
+        saveUninitialized:
+            false,
+
+        cookie: {
+
+            httpOnly:
+                true,
+
+            sameSite:
+                "lax",
+
+            secure:
+                process.env.NODE_ENV ===
+                "production",
+
+            maxAge:
+                1000 *
+                60 *
+                60 *
+                24 *
+                31
+
+        }
+    })
+);
+
+
+// ==========================================
+// DATA / SENHA DO MÊS
+// ==========================================
+
+function obterMesBrasil() {
+
+    return new Intl
+        .DateTimeFormat(
+            "pt-BR",
+            {
+                timeZone:
+                    "America/Sao_Paulo",
+
+                month:
+                    "2-digit"
+            }
+        )
+        .format(
+            new Date()
+        );
+
+}
+
+
+function obterSenhaAtual() {
+
+    return (
+        APP_PASSWORD_BASE +
+        obterMesBrasil()
+    );
+
+}
+
+
+// ==========================================
+// AUTENTICAÇÃO
+// ==========================================
+
+function autenticado(req) {
+
+    const mesAtual =
+        obterMesBrasil();
+
+
+    return (
+        req.session &&
+        req.session.autenticado === true &&
+        req.session.mesLogin ===
+            mesAtual
+    );
+
+}
+
+
+function exigirAutenticacao(
+    req,
+    res,
+    next
+) {
+
+    if (
+        autenticado(req)
+    ) {
+
+        return next();
+
+    }
+
+
+    res.status(401).json({
+
+        sucesso:
+            false,
+
+        autenticado:
+            false,
+
+        erro:
+            "Não autenticado."
+
+    });
+
+}
+
+
+// ==========================================
+// ROTAS DE LOGIN
+// ==========================================
+
+app.get(
+    "/api/auth/status",
+    (req, res) => {
+
+        res.json({
+
+            sucesso:
+                true,
+
+            autenticado:
+                autenticado(req)
+
+        });
+
+    }
+);
+
+
+app.post(
+    "/api/auth/login",
+    (req, res) => {
+
+        const senhaInformada =
+            String(
+                req.body?.senha ||
+                ""
+            );
+
+
+        const senhaAtual =
+            obterSenhaAtual();
+
+
+        if (
+            senhaInformada !==
+            senhaAtual
+        ) {
+
+            return res
+                .status(401)
+                .json({
+
+                    sucesso:
+                        false,
+
+                    autenticado:
+                        false,
+
+                    erro:
+                        "Senha incorreta."
+
+                });
+
+        }
+
+
+        req.session.regenerate(
+            erro => {
+
+                if (erro) {
+
+                    console.error(
+                        "Erro ao criar sessão:",
+                        erro
+                    );
+
+                    return res
+                        .status(500)
+                        .json({
+
+                            sucesso:
+                                false,
+
+                            erro:
+                                "Não foi possível iniciar a sessão."
+
+                        });
+
+                }
+
+
+                req.session.autenticado =
+                    true;
+
+                req.session.mesLogin =
+                    obterMesBrasil();
+
+
+                req.session.save(
+                    erroSalvar => {
+
+                        if (
+                            erroSalvar
+                        ) {
+
+                            console.error(
+                                "Erro ao salvar sessão:",
+                                erroSalvar
+                            );
+
+                            return res
+                                .status(500)
+                                .json({
+
+                                    sucesso:
+                                        false,
+
+                                    erro:
+                                        "Não foi possível salvar a sessão."
+
+                                });
+
+                        }
+
+
+                        res.json({
+
+                            sucesso:
+                                true,
+
+                            autenticado:
+                                true
+
+                        });
+
+                    }
+                );
+
+            }
+        );
+
+    }
+);
+
+
+app.post(
+    "/api/auth/logout",
+    (req, res) => {
+
+        if (
+            !req.session
+        ) {
+
+            return res.json({
+
+                sucesso:
+                    true
+
+            });
+
+        }
+
+
+        req.session.destroy(
+            erro => {
+
+                if (erro) {
+
+                    console.error(
+                        "Erro ao encerrar sessão:",
+                        erro
+                    );
+
+                    return res
+                        .status(500)
+                        .json({
+
+                            sucesso:
+                                false,
+
+                            erro:
+                                "Não foi possível encerrar a sessão."
+
+                        });
+
+                }
+
+
+                res.clearCookie(
+                    "investimentoshub.sid"
+                );
+
+
+                res.json({
+
+                    sucesso:
+                        true
+
+                });
+
+            }
+        );
+
+    }
+);
 
 
 // ==========================================
 // FUNÇÕES AUXILIARES
 // ==========================================
 
-function valorPreenchido(valor) {
+function valorPreenchido(
+    valor
+) {
 
     return (
         valor !== null &&
@@ -51,18 +419,33 @@ function valorPreenchido(valor) {
 }
 
 
-function normalizarTexto(texto) {
+function normalizarTexto(
+    texto
+) {
 
-    if (!valorPreenchido(texto)) {
+    if (
+        !valorPreenchido(
+            texto
+        )
+    ) {
+
         return "";
+
     }
+
 
     return String(texto)
         .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
+        .replace(
+            /[\u0300-\u036f]/g,
+            ""
+        )
         .trim()
         .toUpperCase()
-        .replace(/\s+/g, "_");
+        .replace(
+            /\s+/g,
+            "_"
+        );
 
 }
 
@@ -74,41 +457,60 @@ function obterValorCampo(
 
     const mapa = {};
 
-    Object.keys(linha).forEach(
+
+    Object.keys(
+        linha
+    ).forEach(
         chave => {
 
             mapa[
-                normalizarTexto(chave)
-            ] = linha[chave];
+                normalizarTexto(
+                    chave
+                )
+            ] =
+                linha[chave];
 
         }
     );
 
 
-    for (const nome of nomesPossiveis) {
+    for (
+        const nome
+        of nomesPossiveis
+    ) {
 
         const chave =
-            normalizarTexto(nome);
+            normalizarTexto(
+                nome
+            );
+
 
         if (
-            Object.prototype.hasOwnProperty.call(
-                mapa,
-                chave
-            )
+            Object.prototype
+                .hasOwnProperty
+                .call(
+                    mapa,
+                    chave
+                )
         ) {
 
-            return mapa[chave];
+            return mapa[
+                chave
+            ];
 
         }
 
     }
+
 
     return null;
 
 }
 
 
-function numero(valor) {
+function numero(
+    valor
+) {
 
     if (
         valor === null ||
@@ -121,7 +523,10 @@ function numero(valor) {
     }
 
 
-    if (typeof valor === "number") {
+    if (
+        typeof valor ===
+        "number"
+    ) {
 
         return valor;
 
@@ -131,8 +536,14 @@ function numero(valor) {
     let texto =
         String(valor)
             .trim()
-            .replace(/R\$/gi, "")
-            .replace(/\s/g, "");
+            .replace(
+                /R\$/gi,
+                ""
+            )
+            .replace(
+                /\s/g,
+                ""
+            );
 
 
     if (
@@ -154,13 +565,22 @@ function numero(valor) {
 
             texto =
                 texto
-                    .replace(/\./g, "")
-                    .replace(",", ".");
+                    .replace(
+                        /\./g,
+                        ""
+                    )
+                    .replace(
+                        ",",
+                        "."
+                    );
 
         } else {
 
             texto =
-                texto.replace(/,/g, "");
+                texto.replace(
+                    /,/g,
+                    ""
+                );
 
         }
 
@@ -169,7 +589,10 @@ function numero(valor) {
     ) {
 
         texto =
-            texto.replace(",", ".");
+            texto.replace(
+                ",",
+                "."
+            );
 
     }
 
@@ -185,221 +608,139 @@ function numero(valor) {
         Number(texto);
 
 
-    return Number.isFinite(convertido)
+    return Number.isFinite(
+        convertido
+    )
         ? convertido
         : 0;
 
 }
 
 
-function arredondar(valor) {
-
-    return Math.round(
-        (valor + Number.EPSILON) * 100
-    ) / 100;
-
-}
-
-
-function linhaPossuiDados(linha) {
-
-    return Object.values(linha).some(
-        valor => valorPreenchido(valor)
-    );
-
-}
-
-
-// ==========================================
-// LIMPEZA DAS ABAS
-// ==========================================
-
-function limparLinhasPorAba(
-    nomeAba,
-    linhas
+function linhaPossuiDados(
+    linha
 ) {
 
-    if (!Array.isArray(linhas)) {
-        return [];
-    }
+    return Object
+        .values(
+            linha
+        )
+        .some(
+            valor =>
+                valorPreenchido(
+                    valor
+                )
+        );
+
+}
 
 
-    // ======================================
-    // MOV_RENDIMENTOS
-    // ======================================
+// ==========================================
+// FILTRO DE LINHAS REAIS
+// ==========================================
+
+function linhaValidaPorAba(
+    nomeAba,
+    linha
+) {
 
     if (
         nomeAba ===
         "MOV_RENDIMENTOS"
     ) {
 
-        return linhas.filter(
-            linha => {
-
-                const data =
-                    obterValorCampo(
-                        linha,
-                        ["DATA"]
-                    );
-
-                const ativo =
-                    obterValorCampo(
-                        linha,
-                        ["ATIVO"]
-                    );
-
-
-                return (
-                    valorPreenchido(data) &&
-                    valorPreenchido(ativo)
-                );
-
-            }
+        return (
+            valorPreenchido(
+                obterValorCampo(
+                    linha,
+                    ["DATA"]
+                )
+            ) &&
+            valorPreenchido(
+                obterValorCampo(
+                    linha,
+                    ["ATIVO"]
+                )
+            )
         );
 
     }
 
-
-    // ======================================
-    // MOV_INVESTIMENTOS
-    // ======================================
 
     if (
         nomeAba ===
         "MOV_INVESTIMENTOS"
     ) {
 
-        return linhas.filter(
-            linha => {
-
-                const data =
-                    obterValorCampo(
-                        linha,
-                        ["DATA_OPERACAO"]
-                    );
-
-                const operacao =
-                    obterValorCampo(
-                        linha,
-                        [
-                            "OPERACAO",
-                            "OPERAÇÃO"
-                        ]
-                    );
-
-                const ativo =
-                    obterValorCampo(
-                        linha,
-                        ["ATIVO"]
-                    );
-
-
-                return (
-                    valorPreenchido(data) &&
-                    valorPreenchido(operacao) &&
-                    valorPreenchido(ativo)
-                );
-
-            }
+        return (
+            valorPreenchido(
+                obterValorCampo(
+                    linha,
+                    ["DATA_OPERACAO"]
+                )
+            ) &&
+            valorPreenchido(
+                obterValorCampo(
+                    linha,
+                    [
+                        "OPERACAO",
+                        "OPERAÇÃO"
+                    ]
+                )
+            ) &&
+            valorPreenchido(
+                obterValorCampo(
+                    linha,
+                    ["ATIVO"]
+                )
+            )
         );
 
     }
 
-
-    // ======================================
-    // MOV_SAQUES
-    // ======================================
 
     if (
         nomeAba ===
         "MOV_SAQUES"
     ) {
 
-        return linhas.filter(
-            linha => {
-
-                const data =
-                    obterValorCampo(
-                        linha,
-                        ["DATA"]
-                    );
-
-                const valor =
-                    obterValorCampo(
-                        linha,
-                        ["VALOR"]
-                    );
-
-
-                return (
-                    valorPreenchido(data) &&
-                    numero(valor) !== 0
-                );
-
-            }
+        return (
+            valorPreenchido(
+                obterValorCampo(
+                    linha,
+                    ["DATA"]
+                )
+            ) &&
+            numero(
+                obterValorCampo(
+                    linha,
+                    ["VALOR"]
+                )
+            ) !== 0
         );
 
     }
 
-
-    // ======================================
-    // CARTEIRA
-    // ======================================
 
     if (
         nomeAba ===
-        "CARTEIRA"
-    ) {
-
-        return linhas.filter(
-            linha => {
-
-                const ativo =
-                    obterValorCampo(
-                        linha,
-                        ["ATIVO"]
-                    );
-
-                return valorPreenchido(
-                    ativo
-                );
-
-            }
-        );
-
-    }
-
-
-    // ======================================
-    // COTIZACAO
-    // ======================================
-
-    if (
+        "CARTEIRA" ||
         nomeAba ===
         "COTIZACAO"
     ) {
 
-        return linhas.filter(
-            linha => {
-
-                const ativo =
-                    obterValorCampo(
-                        linha,
-                        ["ATIVO"]
-                    );
-
-                return valorPreenchido(
-                    ativo
-                );
-
-            }
+        return valorPreenchido(
+            obterValorCampo(
+                linha,
+                ["ATIVO"]
+            )
         );
 
     }
 
 
-    return linhas.filter(
-        linhaPossuiDados
+    return linhaPossuiDados(
+        linha
     );
 
 }
@@ -415,19 +756,21 @@ function baixarArquivo(
 ) {
 
     return new Promise(
-        (resolve, reject) => {
+        (
+            resolve,
+            reject
+        ) => {
 
             if (
-                redirecionamentos > 5
+                redirecionamentos >
+                5
             ) {
 
-                reject(
+                return reject(
                     new Error(
                         "Muitos redirecionamentos ao acessar o Google Sheets."
                     )
                 );
-
-                return;
 
             }
 
@@ -438,49 +781,51 @@ function baixarArquivo(
                     response => {
 
                         if (
-                            response.statusCode >= 300 &&
-                            response.statusCode < 400 &&
-                            response.headers.location
+                            response.statusCode >=
+                                300 &&
+                            response.statusCode <
+                                400 &&
+                            response.headers
+                                .location
                         ) {
 
                             const novaUrl =
                                 new URL(
-                                    response.headers.location,
+                                    response
+                                        .headers
+                                        .location,
                                     url
-                                ).toString();
+                                )
+                                    .toString();
 
 
                             response.resume();
 
 
-                            baixarArquivo(
+                            return baixarArquivo(
                                 novaUrl,
-                                redirecionamentos + 1
+                                redirecionamentos +
+                                    1
                             )
                                 .then(resolve)
                                 .catch(reject);
-
-
-                            return;
 
                         }
 
 
                         if (
-                            response.statusCode !== 200
+                            response.statusCode !==
+                            200
                         ) {
 
                             response.resume();
 
 
-                            reject(
+                            return reject(
                                 new Error(
                                     `Google Sheets retornou HTTP ${response.statusCode}`
                                 )
                             );
-
-
-                            return;
 
                         }
 
@@ -558,650 +903,87 @@ async function lerGoogleSheets() {
         XLSX.read(
             buffer,
             {
-                type: "buffer",
-                cellDates: true
+                type:
+                    "buffer",
+
+                cellDates:
+                    true
             }
         );
 
 
-    const resultado = {};
-    const estruturas = {};
+    const dados = {};
 
 
-    workbook.SheetNames.forEach(
-        nomeAba => {
+    workbook
+        .SheetNames
+        .forEach(
+            nomeAba => {
 
-            const planilha =
-                workbook.Sheets[
+                const planilha =
+                    workbook
+                        .Sheets[
+                            nomeAba
+                        ];
+
+
+                const linhasBrutas =
+                    XLSX.utils
+                        .sheet_to_json(
+                            planilha,
+                            {
+                                defval:
+                                    null,
+
+                                raw:
+                                    false
+                            }
+                        );
+
+
+                dados[
                     nomeAba
-                ];
-
-
-            const linhasBrutas =
-                XLSX.utils.sheet_to_json(
-                    planilha,
-                    {
-                        defval: null,
-                        raw: false
-                    }
-                );
-
-
-            resultado[nomeAba] =
-                limparLinhasPorAba(
-                    nomeAba,
+                ] =
                     linhasBrutas
-                );
+                        .filter(
+                            linha =>
+                                linhaValidaPorAba(
+                                    nomeAba,
+                                    linha
+                                )
+                        );
+
+            }
+        );
 
 
-            estruturas[nomeAba] =
-                linhasBrutas.length
-                    ? Object.keys(
-                        linhasBrutas[0]
-                    )
-                    : [];
-
-        }
-    );
-
-
-    return {
-
-        nomesAbas:
-            workbook.SheetNames,
-
-        dados:
-            resultado,
-
-        estruturas
-
-    };
+    return dados;
 
 }
 
 
 // ==========================================
-// API - PLANILHA COMPLETA
-// ==========================================
-
-app.get(
-    "/api/google",
-    async (req, res) => {
-
-        try {
-
-            const resultado =
-                await lerGoogleSheets();
-
-
-            res.json({
-
-                sucesso: true,
-
-                sistema:
-                    "InvestimentosHub",
-
-                origem:
-                    "Google Sheets",
-
-                planilha:
-                    GOOGLE_SHEET_ID,
-
-                abas:
-                    resultado.nomesAbas,
-
-                dados:
-                    resultado.dados
-
-            });
-
-        } catch (erro) {
-
-            console.error(
-                "Erro ao acessar Google Sheets:",
-                erro
-            );
-
-
-            res.status(500).json({
-
-                sucesso: false,
-
-                erro:
-                    erro.message
-
-            });
-
-        }
-
-    }
-);
-
-
-// ==========================================
-// API - DIAGNÓSTICO
-// ==========================================
-
-app.get(
-    "/api/diagnostico",
-    async (req, res) => {
-
-        try {
-
-            const resultado =
-                await lerGoogleSheets();
-
-
-            const diagnostico = {};
-
-
-            resultado.nomesAbas.forEach(
-                nomeAba => {
-
-                    diagnostico[
-                        nomeAba
-                    ] = {
-
-                        linhas:
-                            resultado
-                                .dados[
-                                nomeAba
-                            ]?.length || 0,
-
-                        campos:
-                            resultado
-                                .estruturas[
-                                nomeAba
-                            ] || []
-
-                    };
-
-                }
-            );
-
-
-            res.json({
-
-                sucesso: true,
-
-                sistema:
-                    "InvestimentosHub",
-
-                planilha:
-                    GOOGLE_SHEET_ID,
-
-                totalAbas:
-                    resultado
-                        .nomesAbas
-                        .length,
-
-                diagnostico
-
-            });
-
-        } catch (erro) {
-
-            res.status(500).json({
-
-                sucesso: false,
-
-                erro:
-                    erro.message
-
-            });
-
-        }
-
-    }
-);
-
-
-// ==========================================
-// API - VALIDAÇÃO FINANCEIRA
-// ==========================================
-
-app.get(
-    "/api/validacao",
-    async (req, res) => {
-
-        try {
-
-            const resultado =
-                await lerGoogleSheets();
-
-
-            const dados =
-                resultado.dados;
-
-
-            const rendimentos =
-                dados[
-                    "MOV_RENDIMENTOS"
-                ] || [];
-
-
-            const investimentos =
-                dados[
-                    "MOV_INVESTIMENTOS"
-                ] || [];
-
-
-            const saques =
-                dados[
-                    "MOV_SAQUES"
-                ] || [];
-
-
-            const carteira =
-                dados[
-                    "CARTEIRA"
-                ] || [];
-
-
-            // ==================================
-            // RENDIMENTOS
-            // ==================================
-
-            let rendimentosRecebidos = 0;
-            let rendimentosAReceber = 0;
-            let irrfTotal = 0;
-
-            const statusEncontrados = {};
-
-
-            rendimentos.forEach(
-                linha => {
-
-                    const statusOriginal =
-                        obterValorCampo(
-                            linha,
-                            ["STATUS"]
-                        );
-
-
-                    const status =
-                        normalizarTexto(
-                            statusOriginal
-                        );
-
-
-                    const valorLiquido =
-                        numero(
-                            obterValorCampo(
-                                linha,
-                                [
-                                    "VALOR_LIQ",
-                                    "VALOR LIQ",
-                                    "VALOR_LIQUIDO",
-                                    "VALOR LIQUIDO"
-                                ]
-                            )
-                        );
-
-
-                    const irrf =
-                        numero(
-                            obterValorCampo(
-                                linha,
-                                [
-                                    "VALOR_IRRF",
-                                    "VALOR IRRF"
-                                ]
-                            )
-                        );
-
-
-                    irrfTotal +=
-                        irrf;
-
-
-                    const chaveStatus =
-                        status || "SEM_STATUS";
-
-
-                    if (
-                        !statusEncontrados[
-                            chaveStatus
-                        ]
-                    ) {
-
-                        statusEncontrados[
-                            chaveStatus
-                        ] = {
-
-                            registros: 0,
-                            valor: 0
-
-                        };
-
-                    }
-
-
-                    statusEncontrados[
-                        chaveStatus
-                    ].registros += 1;
-
-
-                    statusEncontrados[
-                        chaveStatus
-                    ].valor +=
-                        valorLiquido;
-
-
-                    // --------------------------------
-                    // REGRA OFICIAL:
-                    //
-                    // somente A RECEBER fica fora dos
-                    // rendimentos realizados.
-                    //
-                    // todo o restante é histórico
-                    // efetivamente realizado.
-                    // --------------------------------
-
-                    if (
-                        status.includes(
-                            "A_RECEBER"
-                        ) ||
-                        status ===
-                        "RECEBER"
-                    ) {
-
-                        rendimentosAReceber +=
-                            valorLiquido;
-
-                    } else {
-
-                        rendimentosRecebidos +=
-                            valorLiquido;
-
-                    }
-
-                }
-            );
-
-
-            // ==================================
-            // REINVESTIMENTOS
-            // ==================================
-
-            let reinvestido = 0;
-
-
-            investimentos.forEach(
-                linha => {
-
-                    const operacao =
-                        normalizarTexto(
-                            obterValorCampo(
-                                linha,
-                                [
-                                    "OPERACAO",
-                                    "OPERAÇÃO"
-                                ]
-                            )
-                        );
-
-
-                    if (
-                        operacao ===
-                        "REINVESTIMENTO"
-                    ) {
-
-                        reinvestido +=
-                            numero(
-                                obterValorCampo(
-                                    linha,
-                                    [
-                                        "CUSTO_TOTAL",
-                                        "VALOR_TOTAL"
-                                    ]
-                                )
-                            );
-
-                    }
-
-                }
-            );
-
-
-            // ==================================
-            // SAQUES
-            // ==================================
-
-            let totalSaques = 0;
-
-
-            saques.forEach(
-                linha => {
-
-                    totalSaques +=
-                        numero(
-                            obterValorCampo(
-                                linha,
-                                ["VALOR"]
-                            )
-                        );
-
-                }
-            );
-
-
-            // ==================================
-            // CARTEIRA
-            // ==================================
-
-            let patrimonio = 0;
-            let valorAcoes = 0;
-            let valorFiis = 0;
-
-
-            carteira.forEach(
-                linha => {
-
-                    const tipo =
-                        normalizarTexto(
-                            obterValorCampo(
-                                linha,
-                                ["TIPO"]
-                            )
-                        );
-
-
-                    const valorAtual =
-                        numero(
-                            obterValorCampo(
-                                linha,
-                                [
-                                    "VALOR_ATUAL",
-                                    "VALOR ATUAL"
-                                ]
-                            )
-                        );
-
-
-                    patrimonio +=
-                        valorAtual;
-
-
-                    if (
-                        tipo === "ACAO"
-                    ) {
-
-                        valorAcoes +=
-                            valorAtual;
-
-                    }
-
-
-                    if (
-                        tipo === "FII"
-                    ) {
-
-                        valorFiis +=
-                            valorAtual;
-
-                    }
-
-                }
-            );
-
-
-            const saldoCalculado =
-                rendimentosRecebidos -
-                reinvestido -
-                totalSaques;
-
-
-            // Arredonda também os status
-            Object.keys(
-                statusEncontrados
-            ).forEach(
-                status => {
-
-                    statusEncontrados[
-                        status
-                    ].valor =
-                        arredondar(
-                            statusEncontrados[
-                                status
-                            ].valor
-                        );
-
-                }
-            );
-
-
-            res.json({
-
-                sucesso: true,
-
-
-                registros: {
-
-                    rendimentos:
-                        rendimentos.length,
-
-                    investimentos:
-                        investimentos.length,
-
-                    carteira:
-                        carteira.length,
-
-                    saques:
-                        saques.length
-
-                },
-
-
-                rendimentos: {
-
-                    recebidos:
-                        arredondar(
-                            rendimentosRecebidos
-                        ),
-
-                    aReceber:
-                        arredondar(
-                            rendimentosAReceber
-                        ),
-
-                    irrf:
-                        arredondar(
-                            irrfTotal
-                        )
-
-                },
-
-
-                movimentacaoRendimentos: {
-
-                    reinvestido:
-                        arredondar(
-                            reinvestido
-                        ),
-
-                    saques:
-                        arredondar(
-                            totalSaques
-                        ),
-
-                    saldoCalculado:
-                        arredondar(
-                            saldoCalculado
-                        )
-
-                },
-
-
-                patrimonio: {
-
-                    total:
-                        arredondar(
-                            patrimonio
-                        ),
-
-                    acoes:
-                        arredondar(
-                            valorAcoes
-                        ),
-
-                    fiis:
-                        arredondar(
-                            valorFiis
-                        )
-
-                },
-
-
-                diagnosticoStatusRendimentos:
-                    statusEncontrados
-
-            });
-
-        } catch (erro) {
-
-            console.error(
-                "Erro na validação:",
-                erro
-            );
-
-
-            res.status(500).json({
-
-                sucesso: false,
-
-                erro:
-                    erro.message
-
-            });
-
-        }
-
-    }
-);
-
-
-// ==========================================
-// API - BASES PRINCIPAIS
+// API PRINCIPAL PROTEGIDA
 // ==========================================
 
 app.get(
     "/api/investimentos",
-    async (req, res) => {
+    exigirAutenticacao,
+    async (
+        req,
+        res
+    ) => {
 
         try {
 
-            const resultado =
-                await lerGoogleSheets();
-
-
             const dados =
-                resultado.dados;
+                await lerGoogleSheets();
 
 
             res.json({
 
-                sucesso: true,
+                sucesso:
+                    true,
 
                 origem:
                     "Google Sheets",
@@ -1224,30 +1006,31 @@ app.get(
                 MOV_SAQUES:
                     dados[
                         "MOV_SAQUES"
-                    ] || [],
-
-                RESUMO_RENDIMENTOS:
-                    dados[
-                        "RESUMO_RENDIMENTOS"
-                    ] || [],
-
-                INICIO:
-                    dados[
-                        "INICIO"
                     ] || []
 
             });
 
-        } catch (erro) {
+        } catch (
+            erro
+        ) {
 
-            res.status(500).json({
+            console.error(
+                "Erro ao carregar investimentos:",
+                erro
+            );
 
-                sucesso: false,
 
-                erro:
-                    erro.message
+            res
+                .status(500)
+                .json({
 
-            });
+                    sucesso:
+                        false,
+
+                    erro:
+                        erro.message
+
+                });
 
         }
 
@@ -1256,12 +1039,16 @@ app.get(
 
 
 // ==========================================
-// TESTE
+// TESTE PROTEGIDO
 // ==========================================
 
 app.get(
-    "/teste",
-    (req, res) => {
+    "/api/teste",
+    exigirAutenticacao,
+    (
+        req,
+        res
+    ) => {
 
         res.json({
 
@@ -1272,10 +1059,7 @@ app.get(
                 "online",
 
             fonteDados:
-                "Google Sheets",
-
-            planilha:
-                GOOGLE_SHEET_ID
+                "Google Sheets"
 
         });
 
@@ -1284,68 +1068,32 @@ app.get(
 
 
 // ==========================================
-// ROTA PRINCIPAL
+// FRONTEND
+// ==========================================
+
+app.use(
+    express.static(
+        frontendPath
+    )
+);
+
+
+// ==========================================
+// ROTA FINAL - EXPRESS 5
 // ==========================================
 
 app.get(
-    "/",
-    (req, res) => {
+    "/{*splat}",
+    (
+        req,
+        res
+    ) => {
 
-        const indexPath =
+        res.sendFile(
             path.join(
                 frontendPath,
                 "index.html"
-            );
-
-
-        res.sendFile(
-            indexPath,
-            erro => {
-
-                if (
-                    erro &&
-                    !res.headersSent
-                ) {
-
-                    res.status(200).send(`
-                        <h1>InvestimentosHub</h1>
-
-                        <p>
-                            Backend online.
-                        </p>
-
-                        <p>
-                            Frontend ainda não criado.
-                        </p>
-
-                        <p>
-                            <a href="/teste">
-                                Testar servidor
-                            </a>
-                        </p>
-
-                        <p>
-                            <a href="/api/diagnostico">
-                                Diagnóstico
-                            </a>
-                        </p>
-
-                        <p>
-                            <a href="/api/validacao">
-                                Validação financeira
-                            </a>
-                        </p>
-
-                        <p>
-                            <a href="/api/investimentos">
-                                Bases principais
-                            </a>
-                        </p>
-                    `);
-
-                }
-
-            }
+            )
         );
 
     }
@@ -1374,7 +1122,11 @@ app.listen(
         );
 
         console.log(
-            "Fonte de dados: Google Sheets"
+            "Google Sheets conectado"
+        );
+
+        console.log(
+            "Autenticação ativada"
         );
 
         console.log(

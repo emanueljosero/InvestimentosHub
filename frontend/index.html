@@ -18,22 +18,21 @@
 
         :root {
 
-            --bg: #07111f;
-            --bg2: #0b1728;
-            --card: #101d2f;
-            --card2: #132238;
-            --border: #21344d;
+            --bg:#07111f;
+            --bg2:#0b1728;
+            --card:#101d2f;
+            --card2:#132238;
+            --border:#21344d;
 
-            --text: #f4f7fb;
-            --muted: #8fa2ba;
+            --text:#f4f7fb;
+            --muted:#8fa2ba;
 
-            --green: #35d07f;
-            --green2: #20a865;
-
-            --blue: #4aa3ff;
-            --yellow: #f6c85f;
-            --red: #ff6673;
-            --purple: #a98bff;
+            --green:#35d07f;
+            --green2:#20a865;
+            --blue:#4aa3ff;
+            --yellow:#f6c85f;
+            --red:#ff6673;
+            --purple:#a98bff;
 
             --shadow:
                 0 12px 35px
@@ -43,30 +42,23 @@
 
 
         * {
-            box-sizing: border-box;
-        }
-
-
-        html {
-            scroll-behavior: smooth;
+            box-sizing:border-box;
         }
 
 
         body {
 
-            margin: 0;
+            margin:0;
 
             background:
-
                 radial-gradient(
                     circle at top right,
                     rgba(74,163,255,.08),
                     transparent 30%
                 ),
-
                 var(--bg);
 
-            color: var(--text);
+            color:var(--text);
 
             font-family:
                 Inter,
@@ -80,18 +72,245 @@
 
 
         button,
-        select {
-            font: inherit;
+        select,
+        input {
+            font:inherit;
         }
 
 
         button {
-            cursor: pointer;
+            cursor:pointer;
         }
 
 
-        .app {
-            min-height: 100vh;
+        .hidden {
+            display:none !important;
+        }
+
+
+        /* =====================================
+           LOGIN
+        ===================================== */
+
+        .login-screen {
+
+            position:fixed;
+            inset:0;
+            z-index:1000;
+
+            display:grid;
+            place-items:center;
+
+            padding:20px;
+
+            background:
+                radial-gradient(
+                    circle at top,
+                    rgba(53,208,127,.08),
+                    transparent 35%
+                ),
+                #07111f;
+
+        }
+
+
+        .login-card {
+
+            width:min(
+                420px,
+                100%
+            );
+
+            padding:32px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius:20px;
+
+            background:
+                rgba(
+                    16,
+                    29,
+                    47,
+                    .96
+                );
+
+            box-shadow:
+                0 25px 70px
+                rgba(
+                    0,
+                    0,
+                    0,
+                    .35
+                );
+
+        }
+
+
+        .login-logo {
+
+            width:52px;
+            height:52px;
+
+            margin-bottom:20px;
+
+            display:grid;
+            place-items:center;
+
+            border-radius:15px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--green),
+                    #188b58
+                );
+
+            font-size:25px;
+            font-weight:900;
+
+        }
+
+
+        .login-title {
+
+            margin:0;
+
+            font-size:24px;
+
+        }
+
+
+        .login-subtitle {
+
+            margin-top:7px;
+
+            color:var(--muted);
+
+            font-size:13px;
+
+            line-height:1.45;
+
+        }
+
+
+        .login-field {
+
+            margin-top:25px;
+
+        }
+
+
+        .login-label {
+
+            display:block;
+
+            margin-bottom:7px;
+
+            color:var(--muted);
+
+            font-size:11px;
+            font-weight:700;
+
+            text-transform:uppercase;
+
+        }
+
+
+        .login-input {
+
+            width:100%;
+            height:46px;
+
+            padding:
+                0 13px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius:11px;
+
+            outline:none;
+
+            background:
+                var(--bg2);
+
+            color:
+                var(--text);
+
+        }
+
+
+        .login-input:focus {
+
+            border-color:
+                rgba(
+                    53,
+                    208,
+                    127,
+                    .55
+                );
+
+        }
+
+
+        .login-button {
+
+            width:100%;
+            height:46px;
+
+            margin-top:14px;
+
+            border:0;
+
+            border-radius:11px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--green),
+                    var(--green2)
+                );
+
+            color:#04140c;
+
+            font-weight:850;
+
+        }
+
+
+        .login-error {
+
+            display:none;
+
+            margin-top:13px;
+
+            padding:10px 12px;
+
+            border:
+                1px solid
+                rgba(
+                    255,
+                    102,
+                    115,
+                    .25
+                );
+
+            border-radius:9px;
+
+            background:
+                rgba(
+                    255,
+                    102,
+                    115,
+                    .08
+                );
+
+            color:var(--red);
+
+            font-size:12px;
+
         }
 
 
@@ -101,22 +320,25 @@
 
         .header {
 
-            position: sticky;
+            position:sticky;
+            top:0;
+            z-index:50;
 
-            top: 0;
+            display:flex;
 
-            z-index: 50;
+            align-items:center;
+            justify-content:space-between;
 
-            display: flex;
-
-            align-items: center;
-
-            justify-content: space-between;
-
-            padding: 18px 30px;
+            padding:
+                18px 30px;
 
             background:
-                rgba(7,17,31,.90);
+                rgba(
+                    7,
+                    17,
+                    31,
+                    .90
+                );
 
             backdrop-filter:
                 blur(18px);
@@ -129,26 +351,22 @@
 
         .brand {
 
-            display: flex;
-
-            align-items: center;
-
-            gap: 14px;
+            display:flex;
+            align-items:center;
+            gap:14px;
 
         }
 
 
         .logo {
 
-            width: 42px;
+            width:42px;
+            height:42px;
 
-            height: 42px;
+            display:grid;
+            place-items:center;
 
-            display: grid;
-
-            place-items: center;
-
-            border-radius: 13px;
+            border-radius:13px;
 
             background:
                 linear-gradient(
@@ -157,53 +375,50 @@
                     #188b58
                 );
 
-            font-size: 21px;
-
-            font-weight: 900;
-
-            box-shadow:
-                0 8px 25px
-                rgba(53,208,127,.20);
+            font-size:21px;
+            font-weight:900;
 
         }
 
 
         .brand-title {
 
-            font-size: 20px;
-
-            font-weight: 800;
+            font-size:20px;
+            font-weight:800;
 
         }
 
 
         .brand-subtitle {
 
-            color: var(--muted);
+            color:var(--muted);
 
-            font-size: 12px;
+            font-size:12px;
 
-            margin-top: 2px;
+            margin-top:2px;
 
         }
 
 
         .header-actions {
 
-            display: flex;
-
-            align-items: center;
-
-            gap: 10px;
+            display:flex;
+            gap:10px;
 
         }
 
 
-        .icon-button,
-        .refresh-button {
+        .header-button {
+
+            height:42px;
+
+            padding:
+                0 14px;
 
             border:
                 1px solid var(--border);
+
+            border-radius:11px;
 
             background:
                 var(--card);
@@ -211,42 +426,21 @@
             color:
                 var(--text);
 
-            border-radius: 11px;
-
-            height: 42px;
+            font-weight:700;
 
         }
 
 
-        .icon-button {
+        .eye-button {
 
-            width: 42px;
-
-            font-size: 17px;
-
-        }
-
-
-        .refresh-button {
-
-            padding: 0 16px;
-
-            font-weight: 700;
-
-        }
-
-
-        .refresh-button:hover,
-        .icon-button:hover {
-
-            background:
-                var(--card2);
+            width:42px;
+            padding:0;
 
         }
 
 
         /* =====================================
-           CONTAINER
+           PRINCIPAL
         ===================================== */
 
         .container {
@@ -263,74 +457,46 @@
         }
 
 
-        /* =====================================
-           HERO
-        ===================================== */
-
         .hero {
 
-            display: flex;
+            display:flex;
 
-            align-items: flex-end;
+            align-items:flex-end;
+            justify-content:space-between;
 
-            justify-content: space-between;
+            gap:20px;
 
-            gap: 20px;
-
-            margin-bottom: 22px;
+            margin-bottom:22px;
 
         }
 
 
         .hero h1 {
 
-            margin: 0 0 7px;
+            margin:
+                0 0 7px;
 
-            font-size: 28px;
+            font-size:28px;
 
         }
 
 
         .hero p {
 
-            margin: 0;
+            margin:0;
 
-            color: var(--muted);
+            color:var(--muted);
 
-            font-size: 14px;
+            font-size:14px;
 
         }
 
 
         .status {
 
-            display: flex;
+            color:var(--muted);
 
-            align-items: center;
-
-            gap: 8px;
-
-            color: var(--muted);
-
-            font-size: 12px;
-
-        }
-
-
-        .status-dot {
-
-            width: 8px;
-
-            height: 8px;
-
-            border-radius: 50%;
-
-            background:
-                var(--green);
-
-            box-shadow:
-                0 0 0 5px
-                rgba(53,208,127,.08);
+            font-size:12px;
 
         }
 
@@ -341,40 +507,32 @@
 
         .kpis {
 
-            display: grid;
+            display:grid;
 
             grid-template-columns:
-                repeat(4, 1fr);
+                repeat(
+                    4,
+                    1fr
+                );
 
-            gap: 16px;
-
-            margin-bottom: 16px;
+            gap:16px;
 
         }
 
 
         .kpi {
 
-            position: relative;
+            padding:19px;
 
-            overflow: hidden;
-
-            padding: 19px;
-
-            min-height: 126px;
+            min-height:126px;
 
             border:
                 1px solid var(--border);
 
-            border-radius: 16px;
+            border-radius:16px;
 
             background:
-
-                linear-gradient(
-                    145deg,
-                    var(--card),
-                    rgba(16,29,47,.76)
-                );
+                var(--card);
 
             box-shadow:
                 var(--shadow);
@@ -382,96 +540,71 @@
         }
 
 
-        .kpi::after {
-
-            content: "";
-
-            position: absolute;
-
-            width: 90px;
-
-            height: 90px;
-
-            right: -35px;
-
-            top: -35px;
-
-            border-radius: 50%;
-
-            background:
-                rgba(255,255,255,.025);
-
-        }
-
-
         .kpi-label {
 
-            color: var(--muted);
+            color:var(--muted);
 
-            font-size: 12px;
+            font-size:11px;
+            font-weight:700;
 
-            text-transform: uppercase;
-
-            letter-spacing: .7px;
-
-            font-weight: 700;
+            text-transform:uppercase;
 
         }
 
 
         .kpi-value {
 
-            margin-top: 12px;
+            margin-top:12px;
 
-            font-size: 25px;
-
-            font-weight: 850;
-
-            letter-spacing: -.5px;
+            font-size:24px;
+            font-weight:850;
 
         }
 
 
         .kpi-note {
 
-            margin-top: 9px;
+            margin-top:8px;
 
-            font-size: 12px;
+            color:var(--muted);
 
-            color: var(--muted);
+            font-size:11px;
 
         }
 
 
         .positive {
-            color: var(--green);
+            color:var(--green);
         }
 
 
         .negative {
-            color: var(--red);
+            color:var(--red);
         }
 
 
         .warning {
-            color: var(--yellow);
+            color:var(--yellow);
         }
 
 
         /* =====================================
-           GRID
+           PAINÉIS
         ===================================== */
 
         .grid {
 
-            display: grid;
+            display:grid;
 
             grid-template-columns:
-                repeat(12, 1fr);
+                repeat(
+                    12,
+                    1fr
+                );
 
-            gap: 16px;
+            gap:16px;
 
-            margin-top: 16px;
+            margin-top:16px;
 
         }
 
@@ -481,47 +614,47 @@
             border:
                 1px solid var(--border);
 
-            border-radius: 16px;
+            border-radius:16px;
 
             background:
                 var(--card);
 
+            overflow:hidden;
+
             box-shadow:
                 var(--shadow);
-
-            overflow: hidden;
 
         }
 
 
         .panel-8 {
-            grid-column: span 8;
+            grid-column:span 8;
         }
 
 
         .panel-4 {
-            grid-column: span 4;
+            grid-column:span 4;
         }
 
 
         .panel-12 {
-            grid-column: span 12;
+            grid-column:span 12;
         }
 
 
         .panel-header {
 
-            min-height: 64px;
+            min-height:64px;
 
-            padding: 15px 18px;
+            padding:
+                15px 18px;
 
-            display: flex;
+            display:flex;
 
-            align-items: center;
+            align-items:center;
+            justify-content:space-between;
 
-            justify-content: space-between;
-
-            gap: 12px;
+            gap:12px;
 
             border-bottom:
                 1px solid var(--border);
@@ -531,56 +664,55 @@
 
         .panel-title {
 
-            font-size: 15px;
-
-            font-weight: 800;
+            font-size:15px;
+            font-weight:800;
 
         }
 
 
         .panel-subtitle {
 
-            color: var(--muted);
+            margin-top:3px;
 
-            font-size: 11px;
+            color:var(--muted);
 
-            margin-top: 3px;
+            font-size:11px;
 
         }
 
 
         .panel-body {
-            padding: 18px;
+            padding:18px;
         }
 
 
         .chart-box {
 
-            position: relative;
+            position:relative;
 
-            height: 310px;
+            height:310px;
 
         }
 
 
         .chart-box-small {
 
-            position: relative;
+            position:relative;
 
-            height: 270px;
+            height:270px;
 
         }
 
 
         .chart-note {
 
-            margin-top: 10px;
+            margin-top:10px;
 
-            color: var(--muted);
+            text-align:right;
 
-            font-size: 10px;
+            color:var(--muted);
 
-            text-align: right;
+            font-size:10px;
 
         }
 
@@ -591,24 +723,27 @@
 
         .metric-grid {
 
-            display: grid;
+            display:grid;
 
             grid-template-columns:
-                repeat(4, 1fr);
+                repeat(
+                    4,
+                    1fr
+                );
 
-            gap: 12px;
+            gap:12px;
 
         }
 
 
         .metric-card {
 
-            padding: 14px;
+            padding:14px;
 
             border:
                 1px solid var(--border);
 
-            border-radius: 12px;
+            border-radius:12px;
 
             background:
                 var(--bg2);
@@ -618,163 +753,148 @@
 
         .metric-label {
 
-            color: var(--muted);
+            color:var(--muted);
 
-            font-size: 10px;
+            font-size:10px;
+            font-weight:800;
 
-            text-transform: uppercase;
-
-            letter-spacing: .4px;
-
-            font-weight: 800;
+            text-transform:uppercase;
 
         }
 
 
         .metric-value {
 
-            margin-top: 7px;
+            margin-top:7px;
 
-            font-size: 17px;
-
-            font-weight: 850;
+            font-size:17px;
+            font-weight:850;
 
         }
 
 
         .metric-note {
 
-            margin-top: 5px;
+            margin-top:5px;
 
-            color: var(--muted);
+            color:var(--muted);
 
-            font-size: 10px;
-
-            line-height: 1.35;
+            font-size:10px;
 
         }
 
 
         /* =====================================
-           FILTROS
-        ===================================== */
-
-        .filters {
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 8px;
-
-            flex-wrap: wrap;
-
-        }
-
-
-        .filter-button {
-
-            border:
-                1px solid var(--border);
-
-            background:
-                var(--bg2);
-
-            color:
-                var(--muted);
-
-            border-radius: 9px;
-
-            padding: 7px 11px;
-
-            font-size: 11px;
-
-            font-weight: 700;
-
-        }
-
-
-        .filter-button.active {
-
-            background:
-                rgba(53,208,127,.12);
-
-            color: var(--green);
-
-            border-color:
-                rgba(53,208,127,.30);
-
-        }
-
-
-        select {
-
-            border:
-                1px solid var(--border);
-
-            background:
-                var(--bg2);
-
-            color: var(--text);
-
-            border-radius: 9px;
-
-            padding: 7px 10px;
-
-            outline: none;
-
-            font-size: 12px;
-
-        }
-
-
-        /* =====================================
-           COMPOSIÇÃO
+           COMPOSIÇÃO / FILTROS
         ===================================== */
 
         .composition {
 
-            display: grid;
+            display:grid;
 
             grid-template-columns:
                 1fr 1fr;
 
-            gap: 10px;
+            gap:10px;
 
-            margin-top: 12px;
+            margin-top:12px;
 
         }
 
 
         .composition-item {
 
-            padding: 12px;
-
-            background:
-                var(--bg2);
+            padding:12px;
 
             border:
                 1px solid var(--border);
 
-            border-radius: 12px;
+            border-radius:12px;
+
+            background:
+                var(--bg2);
 
         }
 
 
         .composition-name {
 
-            color: var(--muted);
+            color:var(--muted);
 
-            font-size: 11px;
+            font-size:11px;
 
         }
 
 
         .composition-value {
 
-            margin-top: 5px;
+            margin-top:5px;
 
-            font-weight: 800;
+            font-weight:800;
+
+        }
+
+
+        .filters {
+
+            display:flex;
+            gap:8px;
+            flex-wrap:wrap;
+
+        }
+
+
+        .filter-button {
+
+            padding:
+                7px 11px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius:9px;
+
+            background:
+                var(--bg2);
+
+            color:var(--muted);
+
+            font-size:11px;
+            font-weight:700;
+
+        }
+
+
+        .filter-button.active {
+
+            color:var(--green);
+
+            background:
+                rgba(
+                    53,
+                    208,
+                    127,
+                    .10
+                );
+
+        }
+
+
+        select {
+
+            padding:
+                7px 10px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius:9px;
+
+            background:
+                var(--bg2);
+
+            color:
+                var(--text);
 
         }
 
@@ -785,38 +905,36 @@
 
         .ranking {
 
-            display: flex;
-
-            flex-direction: column;
-
-            gap: 9px;
+            display:flex;
+            flex-direction:column;
+            gap:9px;
 
         }
 
 
         .ranking-row {
 
-            display: grid;
+            display:grid;
 
             grid-template-columns:
                 30px
                 75px
                 50px
                 1fr
-                100px
-                85px
-                80px;
+                105px
+                90px
+                70px;
 
-            gap: 10px;
+            gap:10px;
 
-            align-items: center;
+            align-items:center;
 
-            padding: 10px 11px;
+            padding:10px;
 
             border:
                 1px solid var(--border);
 
-            border-radius: 11px;
+            border-radius:11px;
 
             background:
                 var(--bg2);
@@ -826,129 +944,93 @@
 
         .ranking-position {
 
-            color: var(--muted);
+            color:var(--muted);
 
-            font-size: 12px;
-
-            font-weight: 800;
+            font-size:11px;
+            font-weight:800;
 
         }
 
 
         .ranking-asset {
 
-            font-weight: 800;
-
-            font-size: 13px;
+            font-size:12px;
+            font-weight:850;
 
         }
 
 
         .ranking-type {
 
-            width: max-content;
+            font-size:9px;
 
-            padding: 4px 7px;
-
-            border-radius: 7px;
-
-            font-size: 8px;
-
-            font-weight: 850;
-
-            background:
-                rgba(74,163,255,.10);
-
-            color:
-                var(--blue);
-
-        }
-
-
-        .ranking-type.fii {
-
-            background:
-                rgba(169,139,255,.10);
-
-            color:
-                var(--purple);
+            color:var(--blue);
 
         }
 
 
         .ranking-bar {
 
-            height: 6px;
+            height:6px;
 
-            border-radius: 10px;
+            overflow:hidden;
 
-            background:
-                #1c2c42;
+            border-radius:10px;
 
-            overflow: hidden;
+            background:#1c2c42;
 
         }
 
 
-        .ranking-bar > div {
+        .ranking-bar div {
 
-            height: 100%;
-
-            border-radius: 10px;
+            height:100%;
 
             background:
-
-                linear-gradient(
-                    90deg,
-                    var(--green2),
-                    var(--green)
-                );
+                var(--green);
 
         }
 
 
         .ranking-value {
 
-            text-align: right;
+            text-align:right;
 
-            font-size: 12px;
-
-            font-weight: 800;
+            font-size:11px;
+            font-weight:800;
 
         }
 
 
         .ranking-info {
 
-            text-align: right;
+            text-align:right;
 
-            font-size: 10px;
+            color:var(--muted);
 
-            color: var(--muted);
+            font-size:10px;
 
         }
 
 
         .expand-button {
 
-            width: 100%;
+            width:100%;
 
-            margin-top: 12px;
+            margin-top:12px;
+
+            padding:10px;
 
             border:
                 1px solid var(--border);
+
+            border-radius:10px;
 
             background:
                 var(--bg2);
 
             color:
                 var(--muted);
-
-            padding: 10px;
-
-            border-radius: 10px;
-
-            font-weight: 700;
 
         }
 
@@ -960,7 +1042,7 @@
         .portfolio-head,
         .portfolio-row-main {
 
-            display: grid;
+            display:grid;
 
             grid-template-columns:
                 36px
@@ -973,118 +1055,88 @@
                 120px
                 120px;
 
-            align-items: center;
+            gap:8px;
 
-            gap: 8px;
+            align-items:center;
 
         }
 
 
         .portfolio-head {
 
-            padding: 0 12px 10px;
+            padding:
+                0 12px 10px;
 
-            color: var(--muted);
+            color:var(--muted);
 
-            font-size: 10px;
-
-            font-weight: 800;
-
-            text-transform: uppercase;
+            font-size:10px;
+            font-weight:800;
 
         }
 
 
         .portfolio-item {
 
+            margin-bottom:8px;
+
+            overflow:hidden;
+
             border:
                 1px solid var(--border);
 
-            border-radius: 12px;
+            border-radius:12px;
 
             background:
                 var(--bg2);
-
-            margin-bottom: 8px;
-
-            overflow: hidden;
 
         }
 
 
         .portfolio-row-main {
 
-            padding: 12px;
+            padding:12px;
 
-            font-size: 12px;
-
-        }
-
-
-        .portfolio-row-main:hover {
-
-            background:
-                rgba(255,255,255,.018);
+            font-size:12px;
 
         }
 
 
         .portfolio-asset {
-
-            font-weight: 850;
-
-            color: var(--text);
-
+            font-weight:850;
         }
 
 
         .asset-type {
 
-            display: inline-flex;
+            padding:
+                4px 7px;
 
-            width: max-content;
+            border-radius:7px;
 
-            padding: 4px 7px;
+            color:var(--blue);
 
-            border-radius: 7px;
-
-            font-size: 9px;
-
-            font-weight: 850;
+            font-size:9px;
+            font-weight:850;
 
             background:
-                rgba(74,163,255,.10);
-
-            color:
-                var(--blue);
-
-        }
-
-
-        .asset-type.fii {
-
-            background:
-                rgba(169,139,255,.10);
-
-            color:
-                var(--purple);
+                rgba(
+                    74,
+                    163,
+                    255,
+                    .10
+                );
 
         }
 
 
         .arrow {
 
-            width: 26px;
+            width:26px;
+            height:26px;
 
-            height: 26px;
+            border:0;
 
-            display: grid;
-
-            place-items: center;
-
-            border: 0;
-
-            border-radius: 8px;
+            border-radius:8px;
 
             background:
                 #17273c;
@@ -1092,13 +1144,11 @@
             color:
                 var(--muted);
 
-            transition:
-                transform .2s;
-
         }
 
 
-        .portfolio-item.open .arrow {
+        .portfolio-item.open
+        .arrow {
 
             transform:
                 rotate(90deg);
@@ -1108,12 +1158,15 @@
 
         .portfolio-details {
 
-            display: none;
+            display:none;
 
             grid-template-columns:
-                repeat(4, 1fr);
+                repeat(
+                    4,
+                    1fr
+                );
 
-            gap: 10px;
+            gap:10px;
 
             padding:
                 0 12px 12px;
@@ -1124,19 +1177,19 @@
         .portfolio-item.open
         .portfolio-details {
 
-            display: grid;
+            display:grid;
 
         }
 
 
         .detail-box {
 
-            padding: 11px;
+            padding:11px;
 
             border:
                 1px solid var(--border);
 
-            border-radius: 10px;
+            border-radius:10px;
 
             background:
                 var(--card);
@@ -1146,281 +1199,114 @@
 
         .detail-label {
 
-            color: var(--muted);
+            color:var(--muted);
 
-            font-size: 10px;
+            font-size:10px;
 
         }
 
 
         .detail-value {
 
-            margin-top: 5px;
+            margin-top:5px;
 
-            font-size: 13px;
-
-            font-weight: 800;
+            font-size:13px;
+            font-weight:800;
 
         }
 
 
         /* =====================================
-           LOADING / ERRO
+           LOADING
         ===================================== */
 
         .loading {
 
-            position: fixed;
+            position:fixed;
+            inset:0;
+            z-index:900;
 
-            inset: 0;
-
-            z-index: 100;
-
-            display: grid;
-
-            place-items: center;
+            display:grid;
+            place-items:center;
 
             background:
-                rgba(7,17,31,.94);
+                rgba(
+                    7,
+                    17,
+                    31,
+                    .94
+                );
 
         }
 
 
         .loading-card {
 
-            padding: 28px 35px;
+            padding:28px;
 
             border:
                 1px solid var(--border);
 
-            border-radius: 16px;
+            border-radius:16px;
 
             background:
                 var(--card);
 
-            text-align: center;
-
-        }
-
-
-        .spinner {
-
-            width: 35px;
-
-            height: 35px;
-
-            margin:
-                0 auto 14px;
-
-            border:
-                3px solid #20334b;
-
-            border-top-color:
-                var(--green);
-
-            border-radius: 50%;
-
-            animation:
-                girar .8s linear infinite;
-
-        }
-
-
-        @keyframes girar {
-
-            to {
-                transform:
-                    rotate(360deg);
-            }
-
-        }
-
-
-        .error {
-
-            padding: 14px;
-
-            border:
-                1px solid
-                rgba(255,102,115,.25);
-
-            background:
-                rgba(255,102,115,.08);
-
-            color: var(--red);
-
-            border-radius: 11px;
-
-            margin-bottom: 15px;
-
-            display: none;
-
-        }
-
-
-        .empty {
-
-            padding: 24px;
-
-            text-align: center;
-
-            color: var(--muted);
-
-            border:
-                1px dashed var(--border);
-
-            border-radius: 12px;
-
-        }
-
-
-        /* =====================================
-           RESPONSIVO
-        ===================================== */
-
-        @media (
-            max-width: 1200px
-        ) {
-
-            .ranking-row {
-
-                grid-template-columns:
-                    30px
-                    75px
-                    50px
-                    1fr
-                    100px;
-
-            }
-
-
-            .ranking-info {
-                display: none;
-            }
-
         }
 
 
         @media (
-            max-width: 1100px
+            max-width:1100px
         ) {
 
-            .kpis {
-                grid-template-columns:
-                    repeat(2, 1fr);
-            }
-
-
+            .kpis,
             .metric-grid {
+
                 grid-template-columns:
-                    repeat(2, 1fr);
+                    repeat(
+                        2,
+                        1fr
+                    );
+
             }
 
 
             .panel-8,
             .panel-4 {
+
                 grid-column:
                     span 12;
-            }
 
-
-            .portfolio-head {
-                display: none;
-            }
-
-
-            .portfolio-row-main {
-
-                grid-template-columns:
-                    36px 75px 80px 1fr;
-
-            }
-
-
-            .portfolio-row-main
-            > div:nth-child(n+5) {
-                display: none;
-            }
-
-
-            .portfolio-details {
-                grid-template-columns:
-                    repeat(2,1fr);
             }
 
         }
 
 
         @media (
-            max-width: 650px
+            max-width:650px
         ) {
-
-            .header {
-                padding:
-                    14px 16px;
-            }
-
 
             .container {
 
                 width:
-                    calc(100% - 24px);
-
-                margin-top: 20px;
+                    calc(
+                        100% - 24px
+                    );
 
             }
 
 
             .kpis,
             .metric-grid {
+
                 grid-template-columns:
                     1fr;
-            }
-
-
-            .hero {
-
-                align-items:
-                    flex-start;
-
-                flex-direction:
-                    column;
 
             }
 
 
-            .refresh-button {
-                display: none;
-            }
-
-
-            .composition {
-                grid-template-columns:
-                    1fr;
-            }
-
-
-            .portfolio-details {
-                grid-template-columns:
-                    1fr;
-            }
-
-
-            .ranking-row {
-
-                grid-template-columns:
-                    30px 70px 45px 1fr;
-
-            }
-
-
-            .ranking-value {
-
-                grid-column:
-                    2 / 5;
-
-                text-align: left;
-
+            .refresh-text {
+                display:none;
             }
 
         }
@@ -1433,7 +1319,91 @@
 <body>
 
 
-<div class="app">
+<!-- =====================================
+     LOGIN
+====================================== -->
+
+<div
+    class="login-screen"
+    id="loginScreen"
+>
+
+
+    <form
+        class="login-card"
+        id="loginForm"
+    >
+
+
+        <div class="login-logo">
+            ↗
+        </div>
+
+
+        <h1 class="login-title">
+            InvestimentosHub
+        </h1>
+
+
+        <div class="login-subtitle">
+
+            Painel privado de gestão e acompanhamento dos seus investimentos.
+
+        </div>
+
+
+        <div class="login-field">
+
+
+            <label class="login-label">
+                Senha
+            </label>
+
+
+            <input
+                class="login-input"
+                id="senhaInput"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Digite a senha de acesso"
+                required
+            >
+
+
+        </div>
+
+
+        <button
+            class="login-button"
+            type="submit"
+            id="loginButton"
+        >
+            Entrar
+        </button>
+
+
+        <div
+            class="login-error"
+            id="loginError"
+        >
+            Senha incorreta.
+        </div>
+
+
+    </form>
+
+
+</div>
+
+
+<!-- =====================================
+     APP
+====================================== -->
+
+<div
+    id="app"
+    class="hidden"
+>
 
 
     <header class="header">
@@ -1467,7 +1437,7 @@
 
 
             <button
-                class="icon-button"
+                class="header-button eye-button"
                 id="btnEye"
                 title="Ocultar valores"
             >
@@ -1476,10 +1446,21 @@
 
 
             <button
-                class="refresh-button"
+                class="header-button"
                 id="btnAtualizar"
             >
-                Atualizar dados
+                <span class="refresh-text">
+                    Atualizar dados
+                </span>
+                ↻
+            </button>
+
+
+            <button
+                class="header-button"
+                id="btnSair"
+            >
+                Sair
             </button>
 
 
@@ -1490,12 +1471,6 @@
 
 
     <main class="container">
-
-
-        <div
-            class="error"
-            id="errorBox"
-        ></div>
 
 
         <section class="hero">
@@ -1514,324 +1489,137 @@
             </div>
 
 
-            <div class="status">
-
-                <span class="status-dot"></span>
-
-                <span id="statusText">
-                    Google Sheets conectado
-                </span>
-
+            <div
+                class="status"
+                id="statusText"
+            >
+                Google Sheets conectado
             </div>
 
 
         </section>
 
+
+        <!-- KPIs -->
 
         <section class="kpis">
 
 
             <div class="kpi">
-
-                <div class="kpi-label">
-                    Patrimônio atual
-                </div>
-
-                <div
-                    class="kpi-value"
-                    id="kpiPatrimonio"
-                >
-                    R$ 0,00
-                </div>
-
-                <div class="kpi-note">
-                    Valor de mercado da carteira
-                </div>
-
+                <div class="kpi-label">Patrimônio atual</div>
+                <div class="kpi-value" id="kpiPatrimonio">R$ 0,00</div>
+                <div class="kpi-note">Valor de mercado da carteira</div>
             </div>
 
 
             <div class="kpi">
-
-                <div class="kpi-label">
-                    Saldo investimentos
-                </div>
-
-                <div
-                    class="kpi-value positive"
-                    id="kpiSaldo"
-                >
-                    R$ 0,00
-                </div>
-
-                <div class="kpi-note">
-                    Disponível para reinvestimento
-                </div>
-
+                <div class="kpi-label">Saldo investimentos</div>
+                <div class="kpi-value positive" id="kpiSaldo">R$ 0,00</div>
+                <div class="kpi-note">Disponível para reinvestimento</div>
             </div>
 
 
             <div class="kpi">
-
-                <div class="kpi-label">
-                    A receber
-                </div>
-
-                <div
-                    class="kpi-value warning"
-                    id="kpiReceber"
-                >
-                    R$ 0,00
-                </div>
-
-                <div class="kpi-note">
-                    Rendimentos programados
-                </div>
-
+                <div class="kpi-label">A receber</div>
+                <div class="kpi-value warning" id="kpiReceber">R$ 0,00</div>
+                <div class="kpi-note">Rendimentos programados</div>
             </div>
 
 
             <div class="kpi">
-
-                <div class="kpi-label">
-                    Rendimentos totais
-                </div>
-
-                <div
-                    class="kpi-value"
-                    id="kpiRendimentos"
-                >
-                    R$ 0,00
-                </div>
-
-                <div class="kpi-note">
-                    Todo o histórico recebido
-                </div>
-
+                <div class="kpi-label">Rendimentos totais</div>
+                <div class="kpi-value" id="kpiRendimentos">R$ 0,00</div>
+                <div class="kpi-note">Todo o histórico recebido</div>
             </div>
 
 
             <div class="kpi">
-
-                <div class="kpi-label">
-                    Resultado da carteira
-                </div>
-
-                <div
-                    class="kpi-value"
-                    id="kpiResultado"
-                >
-                    R$ 0,00
-                </div>
-
-                <div
-                    class="kpi-note"
-                    id="kpiResultadoPct"
-                >
-                    Valorização + rendimentos
-                </div>
-
+                <div class="kpi-label">Resultado da carteira</div>
+                <div class="kpi-value" id="kpiResultado">R$ 0,00</div>
+                <div class="kpi-note" id="kpiResultadoPct">Resultado total</div>
             </div>
 
 
             <div class="kpi">
-
-                <div class="kpi-label">
-                    Ativos em carteira
-                </div>
-
-                <div
-                    class="kpi-value"
-                    id="kpiAtivos"
-                >
-                    0
-                </div>
-
-                <div
-                    class="kpi-note"
-                    id="kpiAtivosDetalhe"
-                >
-                    Ações e FIIs
-                </div>
-
+                <div class="kpi-label">Ativos em carteira</div>
+                <div class="kpi-value" id="kpiAtivos">0</div>
+                <div class="kpi-note" id="kpiAtivosDetalhe">Ações e FIIs</div>
             </div>
 
 
             <div class="kpi">
-
-                <div class="kpi-label">
-                    Renda últimos 12 meses
-                </div>
-
-                <div
-                    class="kpi-value"
-                    id="kpi12Meses"
-                >
-                    R$ 0,00
-                </div>
-
-                <div
-                    class="kpi-note"
-                    id="kpi12Variacao"
-                >
-                    Comparação com período anterior
-                </div>
-
+                <div class="kpi-label">Renda últimos 12 meses</div>
+                <div class="kpi-value" id="kpi12Meses">R$ 0,00</div>
+                <div class="kpi-note" id="kpi12Variacao">Comparativo</div>
             </div>
 
 
             <div class="kpi">
-
-                <div class="kpi-label">
-                    Média mensal 12 meses
-                </div>
-
-                <div
-                    class="kpi-value"
-                    id="kpiMedia12"
-                >
-                    R$ 0,00
-                </div>
-
-                <div class="kpi-note">
-                    Média móvel dos rendimentos
-                </div>
-
+                <div class="kpi-label">Média mensal 12 meses</div>
+                <div class="kpi-value" id="kpiMedia12">R$ 0,00</div>
+                <div class="kpi-note">Média móvel</div>
             </div>
 
 
         </section>
 
 
+        <!-- ANUAL / COMPOSIÇÃO -->
+
         <section class="grid">
 
 
             <div class="panel panel-8">
 
-
                 <div class="panel-header">
-
                     <div>
-
-                        <div class="panel-title">
-                            Rendimentos por ano
-                        </div>
-
-                        <div class="panel-subtitle">
-                            Evolução histórica dos rendimentos líquidos
-                        </div>
-
+                        <div class="panel-title">Rendimentos por ano</div>
+                        <div class="panel-subtitle">Evolução histórica</div>
                     </div>
-
                 </div>
-
 
                 <div class="panel-body">
-
-
                     <div class="chart-box">
-
                         <canvas id="chartAno"></canvas>
-
                     </div>
-
-
-                    <div
-                        class="chart-note"
-                        id="notaAnoAtual"
-                    ></div>
-
-
+                    <div class="chart-note" id="notaAnoAtual"></div>
                 </div>
-
 
             </div>
 
 
             <div class="panel panel-4">
 
-
                 <div class="panel-header">
-
                     <div>
-
-                        <div class="panel-title">
-                            Composição da carteira
-                        </div>
-
-                        <div class="panel-subtitle">
-                            Ações x Fundos Imobiliários
-                        </div>
-
+                        <div class="panel-title">Composição da carteira</div>
+                        <div class="panel-subtitle">Ações x FIIs</div>
                     </div>
-
                 </div>
 
-
                 <div class="panel-body">
-
 
                     <div class="chart-box-small">
-
                         <canvas id="chartComposicao"></canvas>
-
                     </div>
-
 
                     <div class="composition">
 
-
                         <div class="composition-item">
-
-                            <div class="composition-name">
-                                Ações
-                            </div>
-
-                            <div
-                                class="composition-value"
-                                id="valorAcoes"
-                            >
-                                R$ 0,00
-                            </div>
-
-                            <div
-                                class="composition-name"
-                                id="percentAcoes"
-                            >
-                                0%
-                            </div>
-
+                            <div class="composition-name">Ações</div>
+                            <div class="composition-value" id="valorAcoes">R$ 0,00</div>
+                            <div class="composition-name" id="percentAcoes">0%</div>
                         </div>
 
-
                         <div class="composition-item">
-
-                            <div class="composition-name">
-                                FIIs
-                            </div>
-
-                            <div
-                                class="composition-value"
-                                id="valorFiis"
-                            >
-                                R$ 0,00
-                            </div>
-
-                            <div
-                                class="composition-name"
-                                id="percentFiis"
-                            >
-                                0%
-                            </div>
-
+                            <div class="composition-name">FIIs</div>
+                            <div class="composition-value" id="valorFiis">R$ 0,00</div>
+                            <div class="composition-name" id="percentFiis">0%</div>
                         </div>
-
 
                     </div>
 
-
                 </div>
-
 
             </div>
 
@@ -1839,593 +1627,234 @@
         </section>
 
 
-        <section class="grid">
+        <!-- COMPARATIVO -->
 
+        <section class="grid">
 
             <div class="panel panel-12">
 
-
                 <div class="panel-header">
-
                     <div>
-
-                        <div class="panel-title">
-                            Evolução dos rendimentos no ano
-                        </div>
-
-                        <div class="panel-subtitle">
-                            Ano atual comparado com o mesmo período do ano anterior
-                        </div>
-
+                        <div class="panel-title">Evolução dos rendimentos no ano</div>
+                        <div class="panel-subtitle">Ano atual x mesmo período anterior</div>
                     </div>
-
                 </div>
-
 
                 <div class="panel-body">
 
-
                     <div class="metric-grid">
 
-
                         <div class="metric-card">
-
-                            <div
-                                class="metric-label"
-                                id="labelAnoAtual"
-                            >
-                                Ano atual
-                            </div>
-
-                            <div
-                                class="metric-value"
-                                id="compareAnoAtual"
-                            >
-                                R$ 0,00
-                            </div>
-
-                            <div
-                                class="metric-note"
-                                id="noteAnoAtual"
-                            >
-                                Janeiro até o mês atual
-                            </div>
-
+                            <div class="metric-label" id="labelAnoAtual">Ano atual</div>
+                            <div class="metric-value" id="compareAnoAtual">R$ 0,00</div>
+                            <div class="metric-note" id="noteAnoAtual"></div>
                         </div>
 
-
                         <div class="metric-card">
-
-                            <div
-                                class="metric-label"
-                                id="labelAnoAnterior"
-                            >
-                                Ano anterior
-                            </div>
-
-                            <div
-                                class="metric-value"
-                                id="compareAnoAnterior"
-                            >
-                                R$ 0,00
-                            </div>
-
-                            <div
-                                class="metric-note"
-                                id="noteAnoAnterior"
-                            >
-                                Mesmo período
-                            </div>
-
+                            <div class="metric-label" id="labelAnoAnterior">Ano anterior</div>
+                            <div class="metric-value" id="compareAnoAnterior">R$ 0,00</div>
+                            <div class="metric-note" id="noteAnoAnterior"></div>
                         </div>
 
-
                         <div class="metric-card">
-
-                            <div class="metric-label">
-                                Variação
-                            </div>
-
-                            <div
-                                class="metric-value"
-                                id="compareVariacao"
-                            >
-                                0,00%
-                            </div>
-
-                            <div class="metric-note">
-                                Ano atual x mesmo período anterior
-                            </div>
-
+                            <div class="metric-label">Variação</div>
+                            <div class="metric-value" id="compareVariacao">0%</div>
+                            <div class="metric-note">Comparação anual</div>
                         </div>
 
-
                         <div class="metric-card">
-
-                            <div class="metric-label">
-                                Média mensal no ano
-                            </div>
-
-                            <div
-                                class="metric-value"
-                                id="compareMedia"
-                            >
-                                R$ 0,00
-                            </div>
-
-                            <div
-                                class="metric-note"
-                                id="compareMelhorMes"
-                            >
-                                Melhor mês: —
-                            </div>
-
+                            <div class="metric-label">Média mensal no ano</div>
+                            <div class="metric-value" id="compareMedia">R$ 0,00</div>
+                            <div class="metric-note" id="compareMelhorMes"></div>
                         </div>
-
 
                     </div>
 
-
                 </div>
 
-
             </div>
-
 
         </section>
 
 
-        <section class="grid">
+        <!-- RENDA DA CARTEIRA -->
 
+        <section class="grid">
 
             <div class="panel panel-12">
 
-
                 <div class="panel-header">
-
                     <div>
-
-                        <div class="panel-title">
-                            Renda da carteira
-                        </div>
-
-                        <div class="panel-subtitle">
-                            Eficiência e histórico da geração de rendimentos
-                        </div>
-
+                        <div class="panel-title">Renda da carteira</div>
+                        <div class="panel-subtitle">Histórico da geração de rendimentos</div>
                     </div>
-
                 </div>
-
 
                 <div class="panel-body">
 
-
                     <div class="metric-grid">
 
-
                         <div class="metric-card">
-
-                            <div class="metric-label">
-                                Últimos 12 meses
-                            </div>
-
-                            <div
-                                class="metric-value"
-                                id="renda12"
-                            >
-                                R$ 0,00
-                            </div>
-
-                            <div class="metric-note">
-                                Soma da janela móvel atual
-                            </div>
-
+                            <div class="metric-label">Últimos 12 meses</div>
+                            <div class="metric-value" id="renda12">R$ 0,00</div>
                         </div>
 
-
                         <div class="metric-card">
-
-                            <div class="metric-label">
-                                12 meses anteriores
-                            </div>
-
-                            <div
-                                class="metric-value"
-                                id="renda12Anterior"
-                            >
-                                R$ 0,00
-                            </div>
-
-                            <div class="metric-note">
-                                Período imediatamente anterior
-                            </div>
-
+                            <div class="metric-label">12 meses anteriores</div>
+                            <div class="metric-value" id="renda12Anterior">R$ 0,00</div>
                         </div>
 
-
                         <div class="metric-card">
-
-                            <div class="metric-label">
-                                Crescimento 12 meses
-                            </div>
-
-                            <div
-                                class="metric-value"
-                                id="rendaCrescimento"
-                            >
-                                0,00%
-                            </div>
-
-                            <div class="metric-note">
-                                Janela atual x janela anterior
-                            </div>
-
+                            <div class="metric-label">Crescimento 12 meses</div>
+                            <div class="metric-value" id="rendaCrescimento">0%</div>
                         </div>
 
-
                         <div class="metric-card">
-
-                            <div class="metric-label">
-                                Média mensal 12 meses
-                            </div>
-
-                            <div
-                                class="metric-value"
-                                id="rendaMedia12"
-                            >
-                                R$ 0,00
-                            </div>
-
-                            <div class="metric-note">
-                                Média da janela móvel
-                            </div>
-
+                            <div class="metric-label">Média mensal 12 meses</div>
+                            <div class="metric-value" id="rendaMedia12">R$ 0,00</div>
                         </div>
 
-
                         <div class="metric-card">
-
-                            <div class="metric-label">
-                                Melhor mês histórico
-                            </div>
-
-                            <div
-                                class="metric-value"
-                                id="rendaMelhorMes"
-                            >
-                                —
-                            </div>
-
-                            <div
-                                class="metric-note"
-                                id="rendaMelhorMesValor"
-                            >
-                                R$ 0,00
-                            </div>
-
+                            <div class="metric-label">Melhor mês histórico</div>
+                            <div class="metric-value" id="rendaMelhorMes">—</div>
+                            <div class="metric-note" id="rendaMelhorMesValor"></div>
                         </div>
 
-
                         <div class="metric-card">
-
-                            <div class="metric-label">
-                                Melhor ano
-                            </div>
-
-                            <div
-                                class="metric-value"
-                                id="rendaMelhorAno"
-                            >
-                                —
-                            </div>
-
-                            <div
-                                class="metric-note"
-                                id="rendaMelhorAnoValor"
-                            >
-                                R$ 0,00
-                            </div>
-
+                            <div class="metric-label">Melhor ano</div>
+                            <div class="metric-value" id="rendaMelhorAno">—</div>
+                            <div class="metric-note" id="rendaMelhorAnoValor"></div>
                         </div>
 
-
                         <div class="metric-card">
-
-                            <div class="metric-label">
-                                Reinvestido
-                            </div>
-
-                            <div
-                                class="metric-value positive"
-                                id="rendaPctReinvestido"
-                            >
-                                0,00%
-                            </div>
-
-                            <div class="metric-note">
-                                % dos rendimentos históricos
-                            </div>
-
+                            <div class="metric-label">Reinvestido</div>
+                            <div class="metric-value positive" id="rendaPctReinvestido">0%</div>
                         </div>
 
-
                         <div class="metric-card">
-
-                            <div class="metric-label">
-                                Retirado
-                            </div>
-
-                            <div
-                                class="metric-value"
-                                id="rendaPctSacado"
-                            >
-                                0,00%
-                            </div>
-
-                            <div class="metric-note">
-                                % dos rendimentos históricos
-                            </div>
-
+                            <div class="metric-label">Retirado</div>
+                            <div class="metric-value" id="rendaPctSacado">0%</div>
                         </div>
-
 
                     </div>
 
-
                 </div>
 
-
             </div>
-
 
         </section>
 
 
-        <section class="grid">
+        <!-- MENSAL -->
 
+        <section class="grid">
 
             <div class="panel panel-8">
 
-
                 <div class="panel-header">
 
-
                     <div>
-
-                        <div class="panel-title">
-                            Rendimentos mensais
-                        </div>
-
-                        <div class="panel-subtitle">
-                            Evolução mês a mês e comparação anual
-                        </div>
-
+                        <div class="panel-title">Rendimentos mensais</div>
+                        <div class="panel-subtitle">Evolução e comparação anual</div>
                     </div>
 
-
-                    <div class="filters">
-
-                        <select id="filtroAno"></select>
-
-                    </div>
-
+                    <select id="filtroAno"></select>
 
                 </div>
-
 
                 <div class="panel-body">
-
-
                     <div class="chart-box">
-
                         <canvas id="chartMes"></canvas>
-
                     </div>
-
-
-                    <div class="chart-note">
-
-                        Em Todos, o gráfico mostra do mesmo mês do ano anterior até o mês atual.
-
-                    </div>
-
-
                 </div>
-
 
             </div>
 
 
             <div class="panel panel-4">
 
-
                 <div class="panel-header">
-
                     <div>
-
-                        <div class="panel-title">
-                            Movimentação dos rendimentos
-                        </div>
-
-                        <div class="panel-subtitle">
-                            Destino dos rendimentos recebidos
-                        </div>
-
+                        <div class="panel-title">Movimentação dos rendimentos</div>
+                        <div class="panel-subtitle">Destino da renda recebida</div>
                     </div>
-
                 </div>
-
 
                 <div class="panel-body">
 
-
                     <div class="composition">
 
+                        <div class="composition-item">
+                            <div class="composition-name">Total recebido</div>
+                            <div class="composition-value" id="movRecebido">R$ 0,00</div>
+                        </div>
 
                         <div class="composition-item">
-
-                            <div class="composition-name">
-                                Total recebido
-                            </div>
-
-                            <div
-                                class="composition-value"
-                                id="movRecebido"
-                            >
-                                R$ 0,00
-                            </div>
-
+                            <div class="composition-name">Reinvestido</div>
+                            <div class="composition-value" id="movReinvestido">R$ 0,00</div>
                         </div>
-
 
                         <div class="composition-item">
-
-                            <div class="composition-name">
-                                Reinvestido
-                            </div>
-
-                            <div
-                                class="composition-value"
-                                id="movReinvestido"
-                            >
-                                R$ 0,00
-                            </div>
-
+                            <div class="composition-name">Saques</div>
+                            <div class="composition-value" id="movSaques">R$ 0,00</div>
                         </div>
-
 
                         <div class="composition-item">
-
-                            <div class="composition-name">
-                                Saques
-                            </div>
-
-                            <div
-                                class="composition-value"
-                                id="movSaques"
-                            >
-                                R$ 0,00
-                            </div>
-
-                        </div>
-
-
-                        <div class="composition-item">
-
-                            <div class="composition-name">
-                                Saldo
-                            </div>
-
-                            <div
-                                class="composition-value positive"
-                                id="movSaldo"
-                            >
-                                R$ 0,00
-                            </div>
-
-                        </div>
-
-
-                    </div>
-
-
-                    <div
-                        style="
-                            margin-top:16px;
-                            padding:14px;
-                            border-radius:12px;
-                            border:1px solid var(--border);
-                            background:var(--bg2);
-                        "
-                    >
-
-                        <div class="composition-name">
-                            IRRF acumulado
-                        </div>
-
-                        <div
-                            class="composition-value"
-                            id="movIrrf"
-                        >
-                            R$ 0,00
+                            <div class="composition-name">Saldo</div>
+                            <div class="composition-value positive" id="movSaldo">R$ 0,00</div>
                         </div>
 
                     </div>
 
+                    <div class="composition-item" style="margin-top:12px">
+                        <div class="composition-name">IRRF acumulado</div>
+                        <div class="composition-value" id="movIrrf">R$ 0,00</div>
+                    </div>
 
                 </div>
 
-
             </div>
-
 
         </section>
 
 
-        <section class="grid">
+        <!-- RANKING -->
 
+        <section class="grid">
 
             <div class="panel panel-12">
 
-
                 <div class="panel-header">
 
-
                     <div>
-
-                        <div class="panel-title">
-                            Ranking histórico de rendimentos
-                        </div>
-
-                        <div class="panel-subtitle">
-                            Todos os ativos que já geraram renda
-                        </div>
-
+                        <div class="panel-title">Ranking histórico de rendimentos</div>
+                        <div class="panel-subtitle">Todos os ativos que já geraram renda</div>
                     </div>
-
 
                     <div class="filters">
 
-
-                        <button
-                            class="filter-button active"
-                            data-ranking="TODOS"
-                        >
+                        <button class="filter-button active" data-ranking="TODOS">
                             Todos
                         </button>
 
-
-                        <button
-                            class="filter-button"
-                            data-ranking="ACAO"
-                        >
+                        <button class="filter-button" data-ranking="ACAO">
                             Ações
                         </button>
 
-
-                        <button
-                            class="filter-button"
-                            data-ranking="FII"
-                        >
+                        <button class="filter-button" data-ranking="FII">
                             FIIs
                         </button>
 
-
                     </div>
-
 
                 </div>
 
-
                 <div class="panel-body">
-
 
                     <div
                         class="ranking"
                         id="ranking"
                     ></div>
-
 
                     <button
                         class="expand-button"
@@ -2434,73 +1863,45 @@
                         Ver ranking completo
                     </button>
 
-
                 </div>
 
-
             </div>
-
 
         </section>
 
 
-        <section class="grid">
+        <!-- CARTEIRA -->
 
+        <section class="grid">
 
             <div class="panel panel-12">
 
-
                 <div class="panel-header">
 
-
                     <div>
-
-                        <div class="panel-title">
-                            Carteira atual
-                        </div>
-
-                        <div class="panel-subtitle">
-                            Expanda um ativo para visualizar seus indicadores
-                        </div>
-
+                        <div class="panel-title">Carteira atual</div>
+                        <div class="panel-subtitle">Expanda um ativo para visualizar seus indicadores</div>
                     </div>
-
 
                     <div class="filters">
 
-
-                        <button
-                            class="filter-button active"
-                            data-carteira="TODOS"
-                        >
+                        <button class="filter-button active" data-carteira="TODOS">
                             Todos
                         </button>
 
-
-                        <button
-                            class="filter-button"
-                            data-carteira="ACAO"
-                        >
+                        <button class="filter-button" data-carteira="ACAO">
                             Ações
                         </button>
 
-
-                        <button
-                            class="filter-button"
-                            data-carteira="FII"
-                        >
+                        <button class="filter-button" data-carteira="FII">
                             FIIs
                         </button>
 
-
                     </div>
-
 
                 </div>
 
-
                 <div class="panel-body">
-
 
                     <div class="portfolio-head">
 
@@ -2516,15 +1917,11 @@
 
                     </div>
 
-
                     <div id="portfolio"></div>
-
 
                 </div>
 
-
             </div>
-
 
         </section>
 
@@ -2536,51 +1933,23 @@
 
 
 <div
-    class="loading"
+    class="loading hidden"
     id="loading"
 >
-
-
     <div class="loading-card">
-
-
-        <div class="spinner"></div>
-
-
-        <strong>
-            Atualizando InvestimentosHub
-        </strong>
-
-
-        <div
-            style="
-                color:var(--muted);
-                font-size:12px;
-                margin-top:6px;
-            "
-        >
-            Lendo Google Sheets...
-        </div>
-
-
+        Atualizando InvestimentosHub...
     </div>
-
-
 </div>
 
 
 <script>
 
-
     let base = {
-
         rendimentos: [],
         investimentos: [],
         carteira: [],
         saques: []
-
     };
-
 
     let chartAno = null;
     let chartMes = null;
@@ -2596,9 +1965,7 @@
 
     function normalizar(texto) {
 
-        return String(
-            texto ?? ""
-        )
+        return String(texto ?? "")
             .normalize("NFD")
             .replace(
                 /[\u0300-\u036f]/g,
@@ -2640,15 +2007,9 @@
             texto.includes(".")
         ) {
 
-            const virgula =
-                texto.lastIndexOf(",");
-
-            const ponto =
-                texto.lastIndexOf(".");
-
-
             if (
-                virgula > ponto
+                texto.lastIndexOf(",") >
+                texto.lastIndexOf(".")
             ) {
 
                 texto =
@@ -2693,30 +2054,28 @@
 
     function moeda(valor) {
 
-        return Number(
-            valor || 0
-        ).toLocaleString(
-            "pt-BR",
-            {
-                style: "currency",
-                currency: "BRL"
-            }
-        );
+        return Number(valor || 0)
+            .toLocaleString(
+                "pt-BR",
+                {
+                    style: "currency",
+                    currency: "BRL"
+                }
+            );
 
     }
 
 
     function percentual(valor) {
 
-        return Number(
-            valor || 0
-        ).toLocaleString(
-            "pt-BR",
-            {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2
-            }
-        ) + "%";
+        return Number(valor || 0)
+            .toLocaleString(
+                "pt-BR",
+                {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                }
+            ) + "%";
 
     }
 
@@ -2729,19 +2088,21 @@
         const mapa = {};
 
 
-        Object.keys(
-            linha
-        ).forEach(
-            chave => {
+        Object.keys(linha)
+            .forEach(
+                chave => {
 
-                mapa[
-                    normalizar(chave)
-                        .replace(/\s+/g, "_")
-                ] =
-                    linha[chave];
+                    mapa[
+                        normalizar(chave)
+                            .replace(
+                                /\s+/g,
+                                "_"
+                            )
+                    ] =
+                        linha[chave];
 
-            }
-        );
+                }
+            );
 
 
         for (
@@ -2751,7 +2112,10 @@
 
             const chave =
                 normalizar(nome)
-                    .replace(/\s+/g, "_");
+                    .replace(
+                        /\s+/g,
+                        "_"
+                    );
 
 
             if (
@@ -2789,10 +2153,6 @@
         }
 
 
-        el.dataset.valor =
-            valor;
-
-
         el.textContent =
             valoresVisiveis
                 ? moeda(valor)
@@ -2803,8 +2163,7 @@
 
     function nomeMes(mes) {
 
-        const nomes = [
-
+        return [
             "Jan",
             "Fev",
             "Mar",
@@ -2817,13 +2176,7 @@
             "Out",
             "Nov",
             "Dez"
-
-        ];
-
-
-        return nomes[
-            mes - 1
-        ] || "";
+        ][mes - 1] || "";
 
     }
 
@@ -2860,18 +2213,270 @@
 
 
         return !(
-            status.includes(
-                "RECEBER"
-            ) &&
-            status !==
-                "RECEBIDO"
+            status.includes("RECEBER") &&
+            status !== "RECEBIDO"
         );
 
     }
 
 
-    async function carregarDados() {
+    // ==========================================
+    // LOGIN
+    // ==========================================
 
+    async function verificarLogin() {
+
+        try {
+
+            const response =
+                await fetch(
+                    "/api/auth/status",
+                    {
+                        credentials:
+                            "same-origin"
+                    }
+                );
+
+
+            const json =
+                await response.json();
+
+
+            if (
+                json.autenticado
+            ) {
+
+                mostrarAplicacao();
+
+            } else {
+
+                mostrarLogin();
+
+            }
+
+        } catch {
+
+            mostrarLogin();
+
+        }
+
+    }
+
+
+    function mostrarLogin() {
+
+        document
+            .getElementById(
+                "loginScreen"
+            )
+            .classList
+            .remove("hidden");
+
+
+        document
+            .getElementById(
+                "app"
+            )
+            .classList
+            .add("hidden");
+
+
+        setTimeout(
+            () => {
+
+                document
+                    .getElementById(
+                        "senhaInput"
+                    )
+                    .focus();
+
+            },
+            100
+        );
+
+    }
+
+
+    function mostrarAplicacao() {
+
+        document
+            .getElementById(
+                "loginScreen"
+            )
+            .classList
+            .add("hidden");
+
+
+        document
+            .getElementById(
+                "app"
+            )
+            .classList
+            .remove("hidden");
+
+
+        carregarDados();
+
+    }
+
+
+    document
+        .getElementById(
+            "loginForm"
+        )
+        .addEventListener(
+            "submit",
+            async evento => {
+
+                evento.preventDefault();
+
+
+                const senha =
+                    document
+                        .getElementById(
+                            "senhaInput"
+                        )
+                        .value;
+
+
+                const erroEl =
+                    document
+                        .getElementById(
+                            "loginError"
+                        );
+
+
+                erroEl.style.display =
+                    "none";
+
+
+                const botao =
+                    document
+                        .getElementById(
+                            "loginButton"
+                        );
+
+
+                botao.disabled =
+                    true;
+
+                botao.textContent =
+                    "Entrando...";
+
+
+                try {
+
+                    const response =
+                        await fetch(
+                            "/api/auth/login",
+                            {
+                                method:
+                                    "POST",
+
+                                headers: {
+                                    "Content-Type":
+                                        "application/json"
+                                },
+
+                                credentials:
+                                    "same-origin",
+
+                                body:
+                                    JSON.stringify({
+                                        senha
+                                    })
+                            }
+                        );
+
+
+                    const json =
+                        await response.json();
+
+
+                    if (
+                        !response.ok ||
+                        !json.autenticado
+                    ) {
+
+                        throw new Error(
+                            json.erro ||
+                            "Senha incorreta."
+                        );
+
+                    }
+
+
+                    document
+                        .getElementById(
+                            "senhaInput"
+                        )
+                        .value =
+                            "";
+
+
+                    mostrarAplicacao();
+
+
+                } catch (
+                    erro
+                ) {
+
+                    erroEl.textContent =
+                        erro.message;
+
+                    erroEl.style.display =
+                        "block";
+
+                } finally {
+
+                    botao.disabled =
+                        false;
+
+                    botao.textContent =
+                        "Entrar";
+
+                }
+
+            }
+        );
+
+
+    document
+        .getElementById(
+            "btnSair"
+        )
+        .addEventListener(
+            "click",
+            async () => {
+
+                try {
+
+                    await fetch(
+                        "/api/auth/logout",
+                        {
+                            method:
+                                "POST",
+
+                            credentials:
+                                "same-origin"
+                        }
+                    );
+
+                } finally {
+
+                    mostrarLogin();
+
+                }
+
+            }
+        );
+
+
+    // ==========================================
+    // DADOS
+    // ==========================================
+
+    async function carregarDados() {
 
         const loading =
             document.getElementById(
@@ -2879,40 +2484,33 @@
             );
 
 
-        const errorBox =
-            document.getElementById(
-                "errorBox"
-            );
-
-
-        loading.style.display =
-            "grid";
-
-
-        errorBox.style.display =
-            "none";
+        loading.classList
+            .remove("hidden");
 
 
         try {
-
 
             const response =
                 await fetch(
                     "/api/investimentos",
                     {
                         cache:
-                            "no-store"
+                            "no-store",
+
+                        credentials:
+                            "same-origin"
                     }
                 );
 
 
             if (
-                !response.ok
+                response.status ===
+                401
             ) {
 
-                throw new Error(
-                    "Não foi possível carregar a planilha."
-                );
+                mostrarLogin();
+
+                return;
 
             }
 
@@ -2922,12 +2520,13 @@
 
 
             if (
+                !response.ok ||
                 !json.sucesso
             ) {
 
                 throw new Error(
                     json.erro ||
-                    "Erro ao acessar os dados."
+                    "Erro ao carregar dados."
                 );
 
             }
@@ -2936,14 +2535,11 @@
             base.rendimentos =
                 json.MOV_RENDIMENTOS || [];
 
-
             base.investimentos =
                 json.MOV_INVESTIMENTOS || [];
 
-
             base.carteira =
                 json.CARTEIRA || [];
-
 
             base.saques =
                 json.MOV_SAQUES || [];
@@ -2952,327 +2548,291 @@
             atualizarDashboard();
 
 
-            const agora =
-                new Date();
+            document
+                .getElementById(
+                    "statusText"
+                )
+                .textContent =
+                    "Atualizado às " +
+                    new Date()
+                        .toLocaleTimeString(
+                            "pt-BR",
+                            {
+                                hour:
+                                    "2-digit",
 
-
-            document.getElementById(
-                "statusText"
-            ).textContent =
-                "Atualizado às " +
-                agora.toLocaleTimeString(
-                    "pt-BR",
-                    {
-                        hour: "2-digit",
-                        minute: "2-digit"
-                    }
-                );
+                                minute:
+                                    "2-digit"
+                            }
+                        );
 
 
         } catch (
             erro
         ) {
 
-
-            console.error(
-                erro
+            alert(
+                erro.message
             );
-
-
-            errorBox.textContent =
-                erro.message;
-
-
-            errorBox.style.display =
-                "block";
-
-
-            document.getElementById(
-                "statusText"
-            ).textContent =
-                "Erro na atualização";
-
 
         } finally {
 
-
-            loading.style.display =
-                "none";
-
+            loading.classList
+                .add("hidden");
 
         }
-
 
     }
 
 
     function mapaMensalRendimentos() {
 
-
         const mapa = {};
 
 
-        base.rendimentos.forEach(
-            linha => {
+        base.rendimentos
+            .forEach(
+                linha => {
+
+                    if (
+                        !rendimentoEhRecebido(
+                            linha
+                        )
+                    ) {
+                        return;
+                    }
 
 
-                if (
-                    !rendimentoEhRecebido(
-                        linha
-                    )
-                ) {
+                    const ano =
+                        Number(
+                            obter(
+                                linha,
+                                [
+                                    "DATA_ANO",
+                                    "DATA ANO"
+                                ]
+                            )
+                        );
 
-                    return;
+
+                    const mes =
+                        Number(
+                            obter(
+                                linha,
+                                [
+                                    "DATA_MES",
+                                    "DATA MES"
+                                ]
+                            )
+                        );
+
+
+                    if (
+                        !ano ||
+                        !mes
+                    ) {
+                        return;
+                    }
+
+
+                    const chave =
+                        chaveMes(
+                            ano,
+                            mes
+                        );
+
+
+                    mapa[chave] =
+                        (
+                            mapa[chave] ||
+                            0
+                        ) +
+                        numero(
+                            obter(
+                                linha,
+                                [
+                                    "VALOR_LIQ",
+                                    "VALOR LIQ"
+                                ]
+                            )
+                        );
 
                 }
-
-
-                const ano =
-                    Number(
-                        obter(
-                            linha,
-                            [
-                                "DATA_ANO",
-                                "DATA ANO"
-                            ]
-                        )
-                    );
-
-
-                const mes =
-                    Number(
-                        obter(
-                            linha,
-                            [
-                                "DATA_MES",
-                                "DATA MES"
-                            ]
-                        )
-                    );
-
-
-                if (
-                    !ano ||
-                    !mes
-                ) {
-
-                    return;
-
-                }
-
-
-                const chave =
-                    chaveMes(
-                        ano,
-                        mes
-                    );
-
-
-                mapa[chave] =
-                    (
-                        mapa[chave] ||
-                        0
-                    ) +
-                    numero(
-                        obter(
-                            linha,
-                            [
-                                "VALOR_LIQ",
-                                "VALOR LIQ"
-                            ]
-                        )
-                    );
-
-
-            }
-        );
+            );
 
 
         return mapa;
-
 
     }
 
 
     function mapaAnualRendimentos() {
 
-
         const mapa = {};
 
 
-        base.rendimentos.forEach(
-            linha => {
+        base.rendimentos
+            .forEach(
+                linha => {
+
+                    if (
+                        !rendimentoEhRecebido(
+                            linha
+                        )
+                    ) {
+                        return;
+                    }
 
 
-                if (
-                    !rendimentoEhRecebido(
-                        linha
-                    )
-                ) {
+                    const ano =
+                        Number(
+                            obter(
+                                linha,
+                                [
+                                    "DATA_ANO",
+                                    "DATA ANO"
+                                ]
+                            )
+                        );
 
-                    return;
+
+                    if (!ano) {
+                        return;
+                    }
+
+
+                    mapa[ano] =
+                        (
+                            mapa[ano] ||
+                            0
+                        ) +
+                        numero(
+                            obter(
+                                linha,
+                                [
+                                    "VALOR_LIQ",
+                                    "VALOR LIQ"
+                                ]
+                            )
+                        );
 
                 }
-
-
-                const ano =
-                    Number(
-                        obter(
-                            linha,
-                            [
-                                "DATA_ANO",
-                                "DATA ANO"
-                            ]
-                        )
-                    );
-
-
-                if (!ano) {
-                    return;
-                }
-
-
-                mapa[ano] =
-                    (
-                        mapa[ano] ||
-                        0
-                    ) +
-                    numero(
-                        obter(
-                            linha,
-                            [
-                                "VALOR_LIQ",
-                                "VALOR LIQ"
-                            ]
-                        )
-                    );
-
-
-            }
-        );
+            );
 
 
         return mapa;
-
 
     }
 
 
     function calcularResumo() {
 
-
         let recebido = 0;
         let receber = 0;
         let irrf = 0;
 
 
-        base.rendimentos.forEach(
-            linha => {
+        base.rendimentos
+            .forEach(
+                linha => {
+
+                    const valor =
+                        numero(
+                            obter(
+                                linha,
+                                [
+                                    "VALOR_LIQ",
+                                    "VALOR LIQ"
+                                ]
+                            )
+                        );
 
 
-                const liquido =
-                    numero(
-                        obter(
-                            linha,
-                            [
-                                "VALOR_LIQ",
-                                "VALOR LIQ"
-                            ]
+                    irrf +=
+                        numero(
+                            obter(
+                                linha,
+                                [
+                                    "VALOR_IRRF",
+                                    "VALOR IRRF"
+                                ]
+                            )
+                        );
+
+
+                    if (
+                        rendimentoEhRecebido(
+                            linha
                         )
-                    );
+                    ) {
 
+                        recebido +=
+                            valor;
 
-                irrf +=
-                    numero(
-                        obter(
-                            linha,
-                            [
-                                "VALOR_IRRF",
-                                "VALOR IRRF"
-                            ]
-                        )
-                    );
+                    } else {
 
+                        receber +=
+                            valor;
 
-                if (
-                    rendimentoEhRecebido(
-                        linha
-                    )
-                ) {
-
-                    recebido +=
-                        liquido;
-
-                } else {
-
-                    receber +=
-                        liquido;
+                    }
 
                 }
-
-
-            }
-        );
+            );
 
 
         let reinvestido = 0;
 
 
-        base.investimentos.forEach(
-            linha => {
+        base.investimentos
+            .forEach(
+                linha => {
 
-
-                const operacao =
-                    normalizar(
-                        obter(
-                            linha,
-                            [
-                                "OPERACAO",
-                                "OPERAÇÃO"
-                            ]
-                        )
-                    );
-
-
-                if (
-                    operacao ===
-                    "REINVESTIMENTO"
-                ) {
-
-                    reinvestido +=
-                        numero(
+                    if (
+                        normalizar(
                             obter(
                                 linha,
                                 [
-                                    "CUSTO_TOTAL",
-                                    "VALOR_TOTAL"
+                                    "OPERACAO",
+                                    "OPERAÇÃO"
                                 ]
                             )
-                        );
+                        ) ===
+                        "REINVESTIMENTO"
+                    ) {
+
+                        reinvestido +=
+                            numero(
+                                obter(
+                                    linha,
+                                    [
+                                        "CUSTO_TOTAL",
+                                        "VALOR_TOTAL"
+                                    ]
+                                )
+                            );
+
+                    }
 
                 }
+            );
 
 
-            }
-        );
-
-
-        let saques = 0;
-
-
-        base.saques.forEach(
-            linha => {
-
-                saques +=
-                    numero(
-                        obter(
-                            linha,
-                            ["VALOR"]
-                        )
-                    );
-
-            }
-        );
+        const saques =
+            base.saques
+                .reduce(
+                    (
+                        total,
+                        linha
+                    ) =>
+                        total +
+                        numero(
+                            obter(
+                                linha,
+                                ["VALOR"]
+                            )
+                        ),
+                    0
+                );
 
 
         let patrimonio = 0;
@@ -3280,105 +2840,88 @@
         let fiis = 0;
 
         let resultadoTotal = 0;
-        let valorAplicado = 0;
+        let aplicado = 0;
 
         let qtdAcoes = 0;
         let qtdFiis = 0;
 
 
-        base.carteira.forEach(
-            linha => {
+        base.carteira
+            .forEach(
+                linha => {
+
+                    const tipo =
+                        normalizar(
+                            obter(
+                                linha,
+                                ["TIPO"]
+                            )
+                        );
 
 
-                const tipo =
-                    normalizar(
-                        obter(
-                            linha,
-                            ["TIPO"]
-                        )
-                    );
+                    const atual =
+                        numero(
+                            obter(
+                                linha,
+                                [
+                                    "VALOR_ATUAL",
+                                    "VALOR ATUAL"
+                                ]
+                            )
+                        );
 
 
-                const valorAtual =
-                    numero(
-                        obter(
-                            linha,
-                            [
-                                "VALOR_ATUAL",
-                                "VALOR ATUAL"
-                            ]
-                        )
-                    );
+                    patrimonio +=
+                        atual;
 
 
-                patrimonio +=
-                    valorAtual;
+                    aplicado +=
+                        numero(
+                            obter(
+                                linha,
+                                [
+                                    "VALOR_APLICADO",
+                                    "VALOR APLICADO"
+                                ]
+                            )
+                        );
 
 
-                valorAplicado +=
-                    numero(
-                        obter(
-                            linha,
-                            [
-                                "VALOR_APLICADO",
-                                "VALOR APLICADO"
-                            ]
-                        )
-                    );
+                    resultadoTotal +=
+                        numero(
+                            obter(
+                                linha,
+                                [
+                                    "RESULTADO_TOTAL",
+                                    "RESULTADO TOTAL"
+                                ]
+                            )
+                        );
 
 
-                resultadoTotal +=
-                    numero(
-                        obter(
-                            linha,
-                            [
-                                "RESULTADO_TOTAL",
-                                "RESULTADO TOTAL"
-                            ]
-                        )
-                    );
+                    if (
+                        tipo ===
+                        "ACAO"
+                    ) {
+
+                        acoes += atual;
+                        qtdAcoes++;
+
+                    }
 
 
-                if (
-                    tipo ===
-                    "ACAO"
-                ) {
+                    if (
+                        tipo ===
+                        "FII"
+                    ) {
 
-                    acoes +=
-                        valorAtual;
+                        fiis += atual;
+                        qtdFiis++;
 
-                    qtdAcoes +=
-                        1;
-
-                }
-
-
-                if (
-                    tipo ===
-                    "FII"
-                ) {
-
-                    fiis +=
-                        valorAtual;
-
-                    qtdFiis +=
-                        1;
+                    }
 
                 }
-
-
-            }
-        );
-
-
-        const resultadoTotalPct =
-            valorAplicado !== 0
-                ?
-                resultadoTotal /
-                valorAplicado *
-                100
-                :
-                0;
+            );
 
 
         return {
@@ -3399,7 +2942,15 @@
             irrf,
 
             resultadoTotal,
-            resultadoTotalPct,
+
+            resultadoTotalPct:
+                aplicado
+                    ?
+                    resultadoTotal /
+                    aplicado *
+                    100
+                    :
+                    0,
 
             qtdAtivos:
                 base.carteira.length,
@@ -3409,15 +2960,13 @@
 
         };
 
-
     }
 
 
-    function calcularJanelaMeses(
+    function calcularJanela(
         quantidade,
-        deslocamentoInicial = 0
+        deslocamento
     ) {
-
 
         const mapa =
             mapaMensalRendimentos();
@@ -3434,14 +2983,12 @@
             let i =
                 quantidade -
                 1 +
-                deslocamentoInicial;
+                deslocamento;
 
-            i >=
-                deslocamentoInicial;
+            i >= deslocamento;
 
             i--
         ) {
-
 
             const data =
                 new Date(
@@ -3451,308 +2998,229 @@
                 );
 
 
-            const chave =
-                chaveMes(
-                    data.getFullYear(),
-                    data.getMonth() + 1
-                );
-
-
             total +=
-                mapa[chave] ||
-                0;
-
+                mapa[
+                    chaveMes(
+                        data.getFullYear(),
+                        data.getMonth() + 1
+                    )
+                ] || 0;
 
         }
 
 
-        return {
-            total
-        };
-
+        return total;
 
     }
 
 
     function renderResumo() {
 
-
-        const resumo =
+        const r =
             calcularResumo();
 
 
-        const janela12 =
-            calcularJanelaMeses(
+        const ult12 =
+            calcularJanela(
                 12,
                 0
             );
 
 
-        const janelaAnterior =
-            calcularJanelaMeses(
+        const ant12 =
+            calcularJanela(
                 12,
                 12
             );
 
 
-        const variacao12 =
-            janelaAnterior.total >
-            0
-                ?
-                (
-                    janela12.total /
-                    janelaAnterior.total -
-                    1
-                ) *
-                100
-                :
-                null;
-
-
-        const media12 =
-            janela12.total /
-            12;
-
-
         setMoney(
             "kpiPatrimonio",
-            resumo.patrimonio
+            r.patrimonio
         );
-
 
         setMoney(
             "kpiSaldo",
-            resumo.saldo
+            r.saldo
         );
-
 
         setMoney(
             "kpiReceber",
-            resumo.receber
+            r.receber
         );
-
 
         setMoney(
             "kpiRendimentos",
-            resumo.recebido
+            r.recebido
         );
-
 
         setMoney(
             "kpiResultado",
-            resumo.resultadoTotal
+            r.resultadoTotal
         );
-
-
-        const resultadoEl =
-            document.getElementById(
-                "kpiResultado"
-            );
-
-
-        resultadoEl.className =
-            "kpi-value " +
-            (
-                resumo.resultadoTotal >=
-                0
-                    ?
-                    "positive"
-                    :
-                    "negative"
-            );
-
-
-        document.getElementById(
-            "kpiResultadoPct"
-        ).textContent =
-            "Resultado total · " +
-            percentual(
-                resumo.resultadoTotalPct
-            );
-
-
-        document.getElementById(
-            "kpiAtivos"
-        ).textContent =
-            resumo.qtdAtivos;
-
-
-        document.getElementById(
-            "kpiAtivosDetalhe"
-        ).textContent =
-            `${resumo.qtdAcoes} ações · ${resumo.qtdFiis} FIIs`;
-
 
         setMoney(
             "kpi12Meses",
-            janela12.total
+            ult12
         );
-
 
         setMoney(
             "kpiMedia12",
-            media12
+            ult12 / 12
         );
 
 
-        const variacaoEl =
-            document.getElementById(
-                "kpi12Variacao"
-            );
-
-
-        if (
-            variacao12 ===
-            null
-        ) {
-
-            variacaoEl.textContent =
-                "Sem período anterior comparável";
-
-            variacaoEl.className =
-                "kpi-note";
-
-        } else {
-
-            variacaoEl.textContent =
-                (
-                    variacao12 >= 0
-                        ?
-                        "+"
-                        :
-                        ""
-                ) +
+        document
+            .getElementById(
+                "kpiResultadoPct"
+            )
+            .textContent =
+                "Resultado total · " +
                 percentual(
-                    variacao12
-                ) +
-                " vs. 12 meses anteriores";
-
-
-            variacaoEl.className =
-                "kpi-note " +
-                (
-                    variacao12 >=
-                    0
-                        ?
-                        "positive"
-                        :
-                        "negative"
+                    r.resultadoTotalPct
                 );
 
-        }
+
+        document
+            .getElementById(
+                "kpiAtivos"
+            )
+            .textContent =
+                r.qtdAtivos;
 
 
-        setMoney(
-            "movRecebido",
-            resumo.recebido
-        );
+        document
+            .getElementById(
+                "kpiAtivosDetalhe"
+            )
+            .textContent =
+                `${r.qtdAcoes} ações · ${r.qtdFiis} FIIs`;
 
 
-        setMoney(
-            "movReinvestido",
-            resumo.reinvestido
-        );
-
-
-        setMoney(
-            "movSaques",
-            resumo.saques
-        );
-
-
-        setMoney(
-            "movSaldo",
-            resumo.saldo
-        );
-
-
-        setMoney(
-            "movIrrf",
-            resumo.irrf
-        );
+        document
+            .getElementById(
+                "kpi12Variacao"
+            )
+            .textContent =
+                ant12
+                    ?
+                    percentual(
+                        (
+                            ult12 /
+                            ant12 -
+                            1
+                        ) *
+                        100
+                    ) +
+                    " vs. período anterior"
+                    :
+                    "Sem base anterior";
 
 
         setMoney(
             "valorAcoes",
-            resumo.acoes
+            r.acoes
+        );
+
+        setMoney(
+            "valorFiis",
+            r.fiis
         );
 
 
         setMoney(
-            "valorFiis",
-            resumo.fiis
+            "movRecebido",
+            r.recebido
+        );
+
+        setMoney(
+            "movReinvestido",
+            r.reinvestido
+        );
+
+        setMoney(
+            "movSaques",
+            r.saques
+        );
+
+        setMoney(
+            "movSaldo",
+            r.saldo
+        );
+
+        setMoney(
+            "movIrrf",
+            r.irrf
         );
 
 
         const total =
-            resumo.acoes +
-            resumo.fiis;
+            r.acoes +
+            r.fiis;
 
 
-        document.getElementById(
-            "percentAcoes"
-        ).textContent =
-            percentual(
-                total
-                    ?
-                    resumo.acoes /
-                    total *
-                    100
-                    :
-                    0
-            );
+        document
+            .getElementById(
+                "percentAcoes"
+            )
+            .textContent =
+                percentual(
+                    total
+                        ?
+                        r.acoes /
+                        total *
+                        100
+                        :
+                        0
+                );
 
 
-        document.getElementById(
-            "percentFiis"
-        ).textContent =
-            percentual(
-                total
-                    ?
-                    resumo.fiis /
-                    total *
-                    100
-                    :
-                    0
-            );
+        document
+            .getElementById(
+                "percentFiis"
+            )
+            .textContent =
+                percentual(
+                    total
+                        ?
+                        r.fiis /
+                        total *
+                        100
+                        :
+                        0
+                );
 
 
-        renderComposicao(
-            resumo
-        );
-
+        renderComposicao(r);
 
     }
 
 
     function renderComparativoAno() {
 
+        const mapa =
+            mapaMensalRendimentos();
+
 
         const hoje =
             new Date();
 
 
-        const anoAtual =
+        const ano =
             hoje.getFullYear();
 
-
-        const anoAnterior =
-            anoAtual - 1;
-
+        const anterior =
+            ano - 1;
 
         const mesAtual =
             hoje.getMonth() + 1;
 
 
-        const mapa =
-            mapaMensalRendimentos();
+        let atualTotal = 0;
+        let anteriorTotal = 0;
 
-
-        let atual = 0;
-        let anterior = 0;
-
-        let melhorMesValor = -1;
-        let melhorMes = null;
+        let melhorMes = 0;
+        let melhorValor = -1;
 
 
         for (
@@ -3761,467 +3229,323 @@
             mes++
         ) {
 
-
-            const valorAtual =
+            const atual =
                 mapa[
                     chaveMes(
-                        anoAtual,
+                        ano,
                         mes
                     )
                 ] || 0;
 
 
-            atual +=
-                valorAtual;
+            atualTotal +=
+                atual;
 
 
-            anterior +=
+            anteriorTotal +=
                 mapa[
                     chaveMes(
-                        anoAnterior,
+                        anterior,
                         mes
                     )
                 ] || 0;
 
 
             if (
-                valorAtual >
-                melhorMesValor
+                atual >
+                melhorValor
             ) {
 
-                melhorMesValor =
-                    valorAtual;
+                melhorValor =
+                    atual;
 
                 melhorMes =
                     mes;
 
             }
 
-
         }
 
 
-        const variacao =
-            anterior > 0
-                ?
-                (
-                    atual /
-                    anterior -
-                    1
-                ) *
-                100
-                :
-                null;
+        document
+            .getElementById(
+                "labelAnoAtual"
+            )
+            .textContent =
+                `${ano} até agora`;
 
 
-        const media =
-            mesAtual > 0
-                ?
-                atual /
-                mesAtual
-                :
-                0;
-
-
-        document.getElementById(
-            "labelAnoAtual"
-        ).textContent =
-            `${anoAtual} até agora`;
-
-
-        document.getElementById(
-            "labelAnoAnterior"
-        ).textContent =
-            `${anoAnterior} no mesmo período`;
-
-
-        document.getElementById(
-            "noteAnoAtual"
-        ).textContent =
-            `Janeiro até ${nomeMes(
-                mesAtual
-            )}`;
-
-
-        document.getElementById(
-            "noteAnoAnterior"
-        ).textContent =
-            `Janeiro até ${nomeMes(
-                mesAtual
-            )}`;
+        document
+            .getElementById(
+                "labelAnoAnterior"
+            )
+            .textContent =
+                `${anterior} no mesmo período`;
 
 
         setMoney(
             "compareAnoAtual",
-            atual
+            atualTotal
         );
 
 
         setMoney(
             "compareAnoAnterior",
-            anterior
+            anteriorTotal
         );
 
 
         setMoney(
             "compareMedia",
-            media
+            atualTotal /
+            mesAtual
         );
 
 
-        const variacaoEl =
-            document.getElementById(
+        document
+            .getElementById(
+                "noteAnoAtual"
+            )
+            .textContent =
+                `Jan até ${nomeMes(mesAtual)}`;
+
+
+        document
+            .getElementById(
+                "noteAnoAnterior"
+            )
+            .textContent =
+                `Jan até ${nomeMes(mesAtual)}`;
+
+
+        document
+            .getElementById(
                 "compareVariacao"
-            );
+            )
+            .textContent =
+                anteriorTotal
+                    ?
+                    percentual(
+                        (
+                            atualTotal /
+                            anteriorTotal -
+                            1
+                        ) *
+                        100
+                    )
+                    :
+                    "Sem base";
 
 
-        if (
-            variacao ===
-            null
-        ) {
-
-            variacaoEl.textContent =
-                "Sem base";
-
-            variacaoEl.className =
-                "metric-value";
-
-        } else {
-
-            variacaoEl.textContent =
-                (
-                    variacao >= 0
-                        ?
-                        "+"
-                        :
-                        ""
-                ) +
-                percentual(
-                    variacao
-                );
-
-
-            variacaoEl.className =
-                "metric-value " +
-                (
-                    variacao >= 0
-                        ?
-                        "positive"
-                        :
-                        "negative"
-                );
-
-        }
-
-
-        document.getElementById(
-            "compareMelhorMes"
-        ).textContent =
-            melhorMes
-                ?
-                `Melhor mês: ${nomeMes(
-                    melhorMes
-                )} · ${
+        document
+            .getElementById(
+                "compareMelhorMes"
+            )
+            .textContent =
+                `Melhor mês: ${nomeMes(melhorMes)} · ${
                     valoresVisiveis
                         ?
-                        moeda(
-                            melhorMesValor
-                        )
+                        moeda(melhorValor)
                         :
                         "••••••"
-                }`
-                :
-                "Melhor mês: —";
-
+                }`;
 
     }
 
 
     function renderRendaCarteira() {
 
-
         const resumo =
             calcularResumo();
 
 
-        const mapaMensal =
+        const mensal =
             mapaMensalRendimentos();
 
 
-        const mapaAnual =
+        const anual =
             mapaAnualRendimentos();
 
 
         const atual =
-            calcularJanelaMeses(
+            calcularJanela(
                 12,
                 0
             );
 
 
         const anterior =
-            calcularJanelaMeses(
+            calcularJanela(
                 12,
                 12
             );
 
 
-        const crescimento =
-            anterior.total >
-            0
-                ?
-                (
-                    atual.total /
-                    anterior.total -
-                    1
-                ) *
-                100
-                :
-                null;
-
-
-        const media =
-            atual.total /
-            12;
-
-
-        let melhorMesChave =
-            null;
-
-        let melhorMesValor =
-            -1;
-
-
-        Object.entries(
-            mapaMensal
-        ).forEach(
-            ([
-                chave,
-                valor
-            ]) => {
-
-                if (
-                    valor >
-                    melhorMesValor
-                ) {
-
-                    melhorMesValor =
-                        valor;
-
-                    melhorMesChave =
-                        chave;
-
-                }
-
-            }
-        );
-
-
-        let melhorAno =
-            null;
-
-        let melhorAnoValor =
-            -1;
-
-
-        Object.entries(
-            mapaAnual
-        ).forEach(
-            ([
-                ano,
-                valor
-            ]) => {
-
-                if (
-                    valor >
-                    melhorAnoValor
-                ) {
-
-                    melhorAno =
-                        ano;
-
-                    melhorAnoValor =
-                        valor;
-
-                }
-
-            }
-        );
-
-
-        const pctReinvestido =
-            resumo.recebido >
-            0
-                ?
-                resumo.reinvestido /
-                resumo.recebido *
-                100
-                :
-                0;
-
-
-        const pctSacado =
-            resumo.recebido >
-            0
-                ?
-                resumo.saques /
-                resumo.recebido *
-                100
-                :
-                0;
-
-
         setMoney(
             "renda12",
-            atual.total
+            atual
         );
-
 
         setMoney(
             "renda12Anterior",
-            anterior.total
+            anterior
         );
-
 
         setMoney(
             "rendaMedia12",
-            media
+            atual / 12
         );
 
 
-        const crescimentoEl =
-            document.getElementById(
+        document
+            .getElementById(
                 "rendaCrescimento"
-            );
+            )
+            .textContent =
+                anterior
+                    ?
+                    percentual(
+                        (
+                            atual /
+                            anterior -
+                            1
+                        ) *
+                        100
+                    )
+                    :
+                    "Sem base";
+
+
+        const melhorMes =
+            Object.entries(mensal)
+                .sort(
+                    (
+                        a,
+                        b
+                    ) =>
+                        b[1] -
+                        a[1]
+                )[0];
 
 
         if (
-            crescimento ===
-            null
-        ) {
-
-            crescimentoEl.textContent =
-                "Sem base";
-
-            crescimentoEl.className =
-                "metric-value";
-
-        } else {
-
-            crescimentoEl.textContent =
-                (
-                    crescimento >= 0
-                        ?
-                        "+"
-                        :
-                        ""
-                ) +
-                percentual(
-                    crescimento
-                );
-
-
-            crescimentoEl.className =
-                "metric-value " +
-                (
-                    crescimento >= 0
-                        ?
-                        "positive"
-                        :
-                        "negative"
-                );
-
-        }
-
-
-        if (
-            melhorMesChave
+            melhorMes
         ) {
 
             const [
                 ano,
                 mes
             ] =
-                melhorMesChave
-                    .split("-")
-                    .map(Number);
+                melhorMes[0]
+                    .split("-");
 
 
-            document.getElementById(
-                "rendaMelhorMes"
-            ).textContent =
-                `${nomeMes(mes)}/${String(ano).slice(-2)}`;
+            document
+                .getElementById(
+                    "rendaMelhorMes"
+                )
+                .textContent =
+                    `${nomeMes(Number(mes))}/${String(ano).slice(-2)}`;
 
 
-            document.getElementById(
-                "rendaMelhorMesValor"
-            ).textContent =
-                valoresVisiveis
-                    ?
-                    moeda(
-                        melhorMesValor
-                    )
-                    :
-                    "••••••";
+            document
+                .getElementById(
+                    "rendaMelhorMesValor"
+                )
+                .textContent =
+                    valoresVisiveis
+                        ?
+                        moeda(
+                            melhorMes[1]
+                        )
+                        :
+                        "••••••";
 
         }
 
 
-        document.getElementById(
-            "rendaMelhorAno"
-        ).textContent =
-            melhorAno ||
-            "—";
+        const melhorAno =
+            Object.entries(anual)
+                .sort(
+                    (
+                        a,
+                        b
+                    ) =>
+                        b[1] -
+                        a[1]
+                )[0];
 
 
-        document.getElementById(
-            "rendaMelhorAnoValor"
-        ).textContent =
+        if (
             melhorAno
-                ?
-                (
+        ) {
+
+            document
+                .getElementById(
+                    "rendaMelhorAno"
+                )
+                .textContent =
+                    melhorAno[0];
+
+
+            document
+                .getElementById(
+                    "rendaMelhorAnoValor"
+                )
+                .textContent =
                     valoresVisiveis
                         ?
                         moeda(
-                            melhorAnoValor
+                            melhorAno[1]
                         )
                         :
-                        "••••••"
-                )
-                :
-                "—";
+                        "••••••";
+
+        }
 
 
-        document.getElementById(
-            "rendaPctReinvestido"
-        ).textContent =
-            percentual(
-                pctReinvestido
-            );
+        document
+            .getElementById(
+                "rendaPctReinvestido"
+            )
+            .textContent =
+                percentual(
+                    resumo.recebido
+                        ?
+                        resumo.reinvestido /
+                        resumo.recebido *
+                        100
+                        :
+                        0
+                );
 
 
-        document.getElementById(
-            "rendaPctSacado"
-        ).textContent =
-            percentual(
-                pctSacado
-            );
-
+        document
+            .getElementById(
+                "rendaPctSacado"
+            )
+            .textContent =
+                percentual(
+                    resumo.recebido
+                        ?
+                        resumo.saques /
+                        resumo.recebido *
+                        100
+                        :
+                        0
+                );
 
     }
 
 
-    function dadosPorAno() {
-
+    function renderAno() {
 
         const mapa =
             mapaAnualRendimentos();
 
 
         const anos =
-            Object.keys(
-                mapa
-            )
+            Object.keys(mapa)
                 .map(Number)
                 .sort(
                     (
@@ -4232,176 +3556,79 @@
                 );
 
 
-        return {
-
-            anos,
-
-            valores:
-                anos.map(
-                    ano =>
-                        mapa[ano]
-                )
-
-        };
-
-
-    }
-
-
-    function renderAno() {
-
-
-        const dados =
-            dadosPorAno();
-
-
-        const anoAtual =
+        const atual =
             new Date()
                 .getFullYear();
 
 
-        const labels =
-            dados.anos.map(
-                ano =>
-                    ano ===
-                    anoAtual
-                        ?
-                        `${ano}*`
-                        :
-                        String(ano)
-            );
-
-
-        if (
-            chartAno
-        ) {
-
+        if (chartAno) {
             chartAno.destroy();
-
         }
 
 
         chartAno =
             new Chart(
-                document.getElementById(
-                    "chartAno"
-                ),
+                document
+                    .getElementById(
+                        "chartAno"
+                    ),
                 {
-
                     type:
                         "bar",
 
                     data: {
 
-                        labels,
+                        labels:
+                            anos.map(
+                                ano =>
+                                    ano === atual
+                                        ?
+                                        `${ano}*`
+                                        :
+                                        String(ano)
+                            ),
 
                         datasets: [
                             {
-
-                                label:
-                                    "Rendimentos",
-
                                 data:
-                                    dados.valores,
+                                    anos.map(
+                                        ano =>
+                                            mapa[ano]
+                                    ),
 
                                 backgroundColor:
                                     "rgba(53,208,127,.72)",
 
-                                borderColor:
-                                    "#35d07f",
-
-                                borderWidth:
-                                    1,
-
                                 borderRadius:
-                                    7,
-
-                                maxBarThickness:
-                                    58
-
+                                    7
                             }
                         ]
 
                     },
 
-                    options: {
-
-                        ...opcoesGraficoMoeda(),
-
-                        plugins: {
-
-                            legend: {
-                                display:
-                                    false
-                            },
-
-                            tooltip: {
-
-                                callbacks: {
-
-                                    title:
-                                        items => {
-
-                                            const index =
-                                                items[0]
-                                                    .dataIndex;
-
-
-                                            const ano =
-                                                dados.anos[
-                                                    index
-                                                ];
-
-
-                                            return ano ===
-                                                anoAtual
-                                                    ?
-                                                    `${ano} · ano em andamento`
-                                                    :
-                                                    String(
-                                                        ano
-                                                    );
-
-                                        },
-
-                                    label:
-                                        context =>
-                                            valoresVisiveis
-                                                ?
-                                                moeda(
-                                                    context.raw
-                                                )
-                                                :
-                                                "Valor oculto"
-
-                                }
-
-                            }
-
-                        }
-
-                    }
-
+                    options:
+                        opcoesGraficoMoeda()
                 }
             );
 
 
-        document.getElementById(
-            "notaAnoAtual"
-        ).textContent =
-            `* ${anoAtual} ainda está em andamento.`;
-
+        document
+            .getElementById(
+                "notaAnoAtual"
+            )
+            .textContent =
+                `* ${atual} ainda está em andamento.`;
 
     }
 
 
     function configurarFiltroAno() {
 
-
         const select =
-            document.getElementById(
-                "filtroAno"
-            );
+            document
+                .getElementById(
+                    "filtroAno"
+                );
 
 
         const anos =
@@ -4432,10 +3659,6 @@
                 );
 
 
-        const valorAnterior =
-            select.value;
-
-
         select.innerHTML =
             `
                 <option value="TODOS">
@@ -4445,55 +3668,34 @@
             anos
                 .map(
                     ano =>
-                        `
-                            <option value="${ano}">
-                                ${ano}
-                            </option>
-                        `
+                        `<option value="${ano}">${ano}</option>`
                 )
                 .join("");
-
-
-        if (
-            valorAnterior &&
-            [
-                ...select.options
-            ].some(
-                option =>
-                    option.value ===
-                    valorAnterior
-            )
-        ) {
-
-            select.value =
-                valorAnterior;
-
-        }
 
     }
 
 
-    function dadosMensais() {
-
+    function renderMes() {
 
         const filtro =
-            document.getElementById(
-                "filtroAno"
-            ).value;
+            document
+                .getElementById(
+                    "filtroAno"
+                )
+                .value;
 
 
         const mapa =
             mapaMensalRendimentos();
 
 
-        let chaves = [];
+        const chaves = [];
 
 
         if (
             filtro ===
             "TODOS"
         ) {
-
 
             const hoje =
                 new Date();
@@ -4504,7 +3706,6 @@
                 i >= 0;
                 i--
             ) {
-
 
                 const data =
                     new Date(
@@ -4521,18 +3722,9 @@
                     )
                 );
 
-
             }
 
-
         } else {
-
-
-            const ano =
-                Number(
-                    filtro
-                );
-
 
             for (
                 let mes = 1;
@@ -4540,284 +3732,82 @@
                 mes++
             ) {
 
-
                 chaves.push(
                     chaveMes(
-                        ano,
+                        Number(filtro),
                         mes
                     )
                 );
 
-
             }
-
 
         }
 
 
-        const comparacoes =
-            chaves.map(
-                chave => {
-
-
-                    const [
-                        ano,
-                        mes
-                    ] =
-                        chave
-                            .split("-")
-                            .map(Number);
-
-
-                    const chaveAnterior =
-                        chaveMes(
-                            ano - 1,
-                            mes
-                        );
-
-
-                    const atual =
-                        mapa[chave] ||
-                        0;
-
-
-                    const anterior =
-                        mapa[
-                            chaveAnterior
-                        ] ||
-                        0;
-
-
-                    const variacao =
-                        anterior > 0
-                            ?
-                            (
-                                atual /
-                                anterior -
-                                1
-                            ) *
-                            100
-                            :
-                            null;
-
-
-                    return {
-
-                        anterior,
-                        variacao,
-                        anoAnterior:
-                            ano - 1,
-                        mes
-
-                    };
-
-
-                }
-            );
-
-
-        return {
-
-            labels:
-                chaves.map(
-                    chave => {
-
-                        const [
-                            ano,
-                            mes
-                        ] =
-                            chave.split("-");
-
-
-                        return (
-                            nomeMes(
-                                Number(mes)
-                            ) +
-                            "/" +
-                            String(ano)
-                                .slice(-2)
-                        );
-
-                    }
-                ),
-
-            valores:
-                chaves.map(
-                    chave =>
-                        mapa[chave] ||
-                        0
-                ),
-
-            comparacoes
-
-        };
-
-
-    }
-
-
-    function renderMes() {
-
-
-        const dados =
-            dadosMensais();
-
-
-        if (
-            chartMes
-        ) {
-
+        if (chartMes) {
             chartMes.destroy();
-
         }
 
 
         chartMes =
             new Chart(
-                document.getElementById(
-                    "chartMes"
-                ),
+                document
+                    .getElementById(
+                        "chartMes"
+                    ),
                 {
-
                     type:
                         "bar",
 
                     data: {
 
                         labels:
-                            dados.labels,
+                            chaves.map(
+                                chave => {
+
+                                    const [
+                                        ano,
+                                        mes
+                                    ] =
+                                        chave
+                                            .split("-");
+
+
+                                    return (
+                                        nomeMes(
+                                            Number(mes)
+                                        ) +
+                                        "/" +
+                                        String(ano)
+                                            .slice(-2)
+                                    );
+
+                                }
+                            ),
 
                         datasets: [
                             {
-
-                                label:
-                                    "Rendimentos",
-
                                 data:
-                                    dados.valores,
+                                    chaves.map(
+                                        chave =>
+                                            mapa[chave] ||
+                                            0
+                                    ),
 
                                 backgroundColor:
                                     "rgba(74,163,255,.68)",
 
-                                borderColor:
-                                    "#4aa3ff",
-
-                                borderWidth:
-                                    1,
-
                                 borderRadius:
-                                    7,
-
-                                maxBarThickness:
-                                    50
-
+                                    7
                             }
                         ]
 
                     },
 
-                    options: {
-
-                        ...opcoesGraficoMoeda(),
-
-                        plugins: {
-
-                            legend: {
-                                display:
-                                    false
-                            },
-
-                            tooltip: {
-
-                                callbacks: {
-
-                                    label:
-                                        context =>
-                                            valoresVisiveis
-                                                ?
-                                                "Atual: " +
-                                                moeda(
-                                                    context.raw
-                                                )
-                                                :
-                                                "Atual: oculto",
-
-                                    afterLabel:
-                                        context => {
-
-
-                                            const comp =
-                                                dados
-                                                    .comparacoes[
-                                                    context
-                                                        .dataIndex
-                                                ];
-
-
-                                            if (
-                                                !valoresVisiveis
-                                            ) {
-
-                                                return [
-                                                    "Comparativo oculto"
-                                                ];
-
-                                            }
-
-
-                                            const linhaAnterior =
-                                                `${nomeMes(
-                                                    comp.mes
-                                                )}/${String(
-                                                    comp.anoAnterior
-                                                ).slice(-2)}: ${
-                                                    moeda(
-                                                        comp.anterior
-                                                    )
-                                                }`;
-
-
-                                            if (
-                                                comp.variacao ===
-                                                null
-                                            ) {
-
-                                                return [
-                                                    linhaAnterior,
-                                                    "Sem base comparável"
-                                                ];
-
-                                            }
-
-
-                                            return [
-                                                linhaAnterior,
-                                                `Variação: ${
-                                                    comp.variacao >= 0
-                                                        ?
-                                                        "+"
-                                                        :
-                                                        ""
-                                                }${
-                                                    percentual(
-                                                        comp.variacao
-                                                    )
-                                                }`
-                                            ];
-
-                                        }
-
-                                }
-
-                            }
-
-                        }
-
-                    }
-
+                    options:
+                        opcoesGraficoMoeda()
                 }
             );
-
 
     }
 
@@ -4826,23 +3816,23 @@
         resumo
     ) {
 
-
         if (
             chartComposicao
         ) {
 
-            chartComposicao.destroy();
+            chartComposicao
+                .destroy();
 
         }
 
 
         chartComposicao =
             new Chart(
-                document.getElementById(
-                    "chartComposicao"
-                ),
+                document
+                    .getElementById(
+                        "chartComposicao"
+                    ),
                 {
-
                     type:
                         "doughnut",
 
@@ -4855,7 +3845,6 @@
 
                         datasets: [
                             {
-
                                 data: [
                                     resumo.acoes,
                                     resumo.fiis
@@ -4864,17 +3853,7 @@
                                 backgroundColor: [
                                     "#4aa3ff",
                                     "#a98bff"
-                                ],
-
-                                borderColor:
-                                    "#101d2f",
-
-                                borderWidth:
-                                    4,
-
-                                hoverOffset:
-                                    5
-
+                                ]
                             }
                         ]
 
@@ -4889,69 +3868,16 @@
                             false,
 
                         cutout:
-                            "72%",
-
-                        plugins: {
-
-                            legend: {
-
-                                position:
-                                    "bottom",
-
-                                labels: {
-
-                                    color:
-                                        "#8fa2ba",
-
-                                    boxWidth:
-                                        10,
-
-                                    usePointStyle:
-                                        true,
-
-                                    padding:
-                                        18
-
-                                }
-
-                            },
-
-                            tooltip: {
-
-                                callbacks: {
-
-                                    label:
-                                        context =>
-                                            valoresVisiveis
-                                                ?
-                                                " " +
-                                                context.label +
-                                                ": " +
-                                                moeda(
-                                                    context.raw
-                                                )
-                                                :
-                                                " " +
-                                                context.label +
-                                                ": oculto"
-
-                                }
-
-                            }
-
-                        }
+                            "72%"
 
                     }
-
                 }
             );
-
 
     }
 
 
     function opcoesGraficoMoeda() {
-
 
         return {
 
@@ -4961,55 +3887,39 @@
             maintainAspectRatio:
                 false,
 
-            interaction: {
-
-                mode:
-                    "index",
-
-                intersect:
-                    false
-
-            },
-
             plugins: {
 
                 legend: {
                     display:
                         false
+                },
+
+                tooltip: {
+
+                    callbacks: {
+
+                        label:
+                            contexto =>
+                                valoresVisiveis
+                                    ?
+                                    moeda(
+                                        contexto.raw
+                                    )
+                                    :
+                                    "Valor oculto"
+
+                    }
+
                 }
 
             },
 
             scales: {
 
-                x: {
-
-                    grid: {
-                        display:
-                            false
-                    },
-
-                    ticks: {
-                        color:
-                            "#8fa2ba"
-                    },
-
-                    border: {
-                        color:
-                            "#21344d"
-                    }
-
-                },
-
                 y: {
 
                     beginAtZero:
                         true,
-
-                    grid: {
-                        color:
-                            "rgba(143,162,186,.08)"
-                    },
 
                     ticks: {
 
@@ -5017,11 +3927,11 @@
                             "#8fa2ba",
 
                         callback:
-                            value =>
+                            valor =>
                                 valoresVisiveis
                                     ?
                                     "R$ " +
-                                    Number(value)
+                                    Number(valor)
                                         .toLocaleString(
                                             "pt-BR"
                                         )
@@ -5030,7 +3940,21 @@
 
                     },
 
-                    border: {
+                    grid: {
+                        color:
+                            "rgba(143,162,186,.08)"
+                    }
+
+                },
+
+                x: {
+
+                    ticks: {
+                        color:
+                            "#8fa2ba"
+                    },
+
+                    grid: {
                         display:
                             false
                     }
@@ -5041,124 +3965,113 @@
 
         };
 
-
     }
 
 
     function calcularRanking() {
 
-
         const mapa = {};
 
 
-        base.rendimentos.forEach(
-            linha => {
+        base.rendimentos
+            .forEach(
+                linha => {
 
-
-                if (
-                    !rendimentoEhRecebido(
-                        linha
-                    )
-                ) {
-
-                    return;
-
-                }
-
-
-                const ativo =
-                    String(
-                        obter(
-                            linha,
-                            ["ATIVO"]
-                        ) ||
-                        ""
-                    ).trim();
-
-
-                if (!ativo) {
-                    return;
-                }
-
-
-                const tipo =
-                    normalizar(
-                        obter(
-                            linha,
-                            ["TIPO"]
+                    if (
+                        !rendimentoEhRecebido(
+                            linha
                         )
-                    );
+                    ) {
+                        return;
+                    }
 
 
-                const valor =
-                    numero(
-                        obter(
-                            linha,
-                            [
-                                "VALOR_LIQ",
-                                "VALOR LIQ"
-                            ]
+                    const ativo =
+                        String(
+                            obter(
+                                linha,
+                                ["ATIVO"]
+                            ) ||
+                            ""
                         )
-                    );
+                            .trim();
 
 
-                if (
-                    !mapa[ativo]
-                ) {
+                    if (!ativo) {
+                        return;
+                    }
 
-                    mapa[ativo] = {
 
-                        ativo,
-                        tipo,
-                        valor: 0,
-                        pagamentos: 0
+                    if (
+                        !mapa[ativo]
+                    ) {
 
-                    };
+                        mapa[ativo] = {
+
+                            ativo,
+
+                            tipo:
+                                normalizar(
+                                    obter(
+                                        linha,
+                                        ["TIPO"]
+                                    )
+                                ),
+
+                            valor:
+                                0,
+
+                            pagamentos:
+                                0
+
+                        };
+
+                    }
+
+
+                    mapa[ativo].valor +=
+                        numero(
+                            obter(
+                                linha,
+                                [
+                                    "VALOR_LIQ",
+                                    "VALOR LIQ"
+                                ]
+                            )
+                        );
+
+
+                    mapa[ativo]
+                        .pagamentos++;
 
                 }
-
-
-                mapa[ativo].valor +=
-                    valor;
-
-
-                mapa[ativo].pagamentos +=
-                    1;
-
-
-            }
-        );
-
-
-        const totalRendimentos =
-            Object.values(
-                mapa
-            ).reduce(
-                (
-                    total,
-                    item
-                ) =>
-                    total +
-                    item.valor,
-                0
             );
 
 
-        return Object
-            .values(
-                mapa
-            )
+        const total =
+            Object.values(mapa)
+                .reduce(
+                    (
+                        soma,
+                        item
+                    ) =>
+                        soma +
+                        item.valor,
+                    0
+                );
+
+
+        return Object.values(mapa)
             .map(
                 item => ({
 
                     ...item,
 
                     participacao:
-                        totalRendimentos >
-                        0
+                        total
                             ?
                             item.valor /
-                            totalRendimentos *
+                            total *
                             100
                             :
                             0
@@ -5174,12 +4087,10 @@
                     a.valor
             );
 
-
     }
 
 
     function renderRanking() {
-
 
         let ranking =
             calcularRanking();
@@ -5190,7 +4101,6 @@
             "TODOS"
         ) {
 
-
             ranking =
                 ranking.filter(
                     item =>
@@ -5198,11 +4108,10 @@
                         filtroRanking
                 );
 
-
         }
 
 
-        const exibidos =
+        const lista =
             rankingExpandido
                 ?
                 ranking
@@ -5214,257 +4123,151 @@
 
 
         const maior =
-            ranking.length
-                ?
-                ranking[0].valor
-                :
-                1;
+            ranking[0]?.valor ||
+            1;
 
 
-        const container =
-            document.getElementById(
+        document
+            .getElementById(
                 "ranking"
-            );
-
-
-        if (
-            !exibidos.length
-        ) {
-
-            container.innerHTML =
-                `
-                    <div class="empty">
-                        Nenhum rendimento encontrado para este filtro.
-                    </div>
-                `;
-
-            return;
-
-        }
-
-
-        container.innerHTML =
-            exibidos
-                .map(
-                    (
-                        item,
-                        index
-                    ) => {
-
-
-                        const largura =
-                            maior
-                                ?
-                                item.valor /
-                                maior *
-                                100
-                                :
-                                0;
-
-
-                        return `
+            )
+            .innerHTML =
+                lista
+                    .map(
+                        (
+                            item,
+                            index
+                        ) => `
 
                             <div class="ranking-row">
-
 
                                 <div class="ranking-position">
                                     #${index + 1}
                                 </div>
 
-
                                 <div class="ranking-asset">
                                     ${item.ativo}
                                 </div>
 
-
-                                <div
-                                    class="
-                                        ranking-type
-                                        ${
-                                            item.tipo ===
-                                            "FII"
-                                                ?
-                                                "fii"
-                                                :
-                                                ""
-                                        }
-                                    "
-                                >
+                                <div class="ranking-type">
                                     ${item.tipo}
                                 </div>
 
-
                                 <div class="ranking-bar">
-
                                     <div
                                         style="
-                                            width:${largura}%
+                                            width:${
+                                                item.valor /
+                                                maior *
+                                                100
+                                            }%
                                         "
                                     ></div>
-
                                 </div>
 
-
                                 <div class="ranking-value">
-
                                     ${
                                         valoresVisiveis
                                             ?
-                                            moeda(
-                                                item.valor
-                                            )
+                                            moeda(item.valor)
                                             :
                                             "••••••"
                                     }
-
                                 </div>
-
 
                                 <div class="ranking-info">
-
-                                    ${
-                                        item.pagamentos
-                                    }
-                                    pagamentos
-
+                                    ${item.pagamentos} pagamentos
                                 </div>
-
 
                                 <div class="ranking-info">
-
-                                    ${
-                                        percentual(
-                                            item.participacao
-                                        )
-                                    }
-
+                                    ${percentual(item.participacao)}
                                 </div>
-
 
                             </div>
 
-                        `;
+                        `
+                    )
+                    .join("");
 
 
-                    }
-                )
-                .join("");
-
-
-        const btn =
-            document.getElementById(
+        document
+            .getElementById(
                 "btnRanking"
-            );
-
-
-        if (
-            ranking.length <=
-            10
-        ) {
-
-            btn.style.display =
-                "none";
-
-        } else {
-
-            btn.style.display =
-                "block";
-
-
-            btn.textContent =
-                rankingExpandido
+            )
+            .style
+            .display =
+                ranking.length >
+                10
                     ?
-                    "Mostrar apenas Top 10"
+                    "block"
                     :
-                    "Ver ranking completo";
-
-        }
-
+                    "none";
 
     }
 
 
-    function dadosRendimentosAtivos() {
-
+    function dadosAtivos() {
 
         const mapa = {};
 
 
-        base.rendimentos.forEach(
-            linha => {
+        base.rendimentos
+            .forEach(
+                linha => {
 
-
-                if (
-                    !rendimentoEhRecebido(
-                        linha
-                    )
-                ) {
-
-                    return;
-
-                }
-
-
-                const ativo =
-                    String(
-                        obter(
-                            linha,
-                            ["ATIVO"]
-                        ) ||
-                        ""
-                    ).trim();
-
-
-                if (!ativo) {
-                    return;
-                }
-
-
-                if (
-                    !mapa[ativo]
-                ) {
-
-                    mapa[ativo] = {
-
-                        total: 0,
-                        pagamentos: 0
-
-                    };
-
-                }
-
-
-                mapa[ativo].total +=
-                    numero(
-                        obter(
-                            linha,
-                            [
-                                "VALOR_LIQ",
-                                "VALOR LIQ"
-                            ]
+                    if (
+                        !rendimentoEhRecebido(
+                            linha
                         )
-                    );
+                    ) {
+                        return;
+                    }
 
 
-                mapa[ativo].pagamentos +=
-                    1;
+                    const ativo =
+                        String(
+                            obter(
+                                linha,
+                                ["ATIVO"]
+                            ) ||
+                            ""
+                        )
+                            .trim();
 
 
-            }
-        );
+                    if (!ativo) {
+                        return;
+                    }
+
+
+                    if (
+                        !mapa[ativo]
+                    ) {
+
+                        mapa[ativo] = {
+                            pagamentos:
+                                0
+                        };
+
+                    }
+
+
+                    mapa[ativo]
+                        .pagamentos++;
+
+                }
+            );
 
 
         return mapa;
-
 
     }
 
 
     function renderCarteira() {
 
-
-        const rendimentos =
-            dadosRendimentosAtivos();
+        const dadosAtivo =
+            dadosAtivos();
 
 
         const resumo =
@@ -5472,16 +4275,13 @@
 
 
         let carteira =
-            [
-                ...base.carteira
-            ];
+            [...base.carteira];
 
 
         if (
             filtroCarteira !==
             "TODOS"
         ) {
-
 
             carteira =
                 carteira.filter(
@@ -5495,7 +4295,6 @@
                         filtroCarteira
                 );
 
-
         }
 
 
@@ -5503,386 +4302,261 @@
             (
                 a,
                 b
-            ) => {
-
-                return (
-
-                    numero(
-                        obter(
-                            b,
-                            [
-                                "VALOR_ATUAL",
-                                "VALOR ATUAL"
-                            ]
-                        )
-                    ) -
-
-                    numero(
-                        obter(
-                            a,
-                            [
-                                "VALOR_ATUAL",
-                                "VALOR ATUAL"
-                            ]
-                        )
+            ) =>
+                numero(
+                    obter(
+                        b,
+                        [
+                            "VALOR_ATUAL",
+                            "VALOR ATUAL"
+                        ]
                     )
-
-                );
-
-            }
+                ) -
+                numero(
+                    obter(
+                        a,
+                        [
+                            "VALOR_ATUAL",
+                            "VALOR ATUAL"
+                        ]
+                    )
+                )
         );
 
 
-        if (
-            !carteira.length
-        ) {
-
-            document.getElementById(
+        document
+            .getElementById(
                 "portfolio"
-            ).innerHTML =
-                `
-                    <div class="empty">
-                        Nenhum ativo encontrado para este filtro.
-                    </div>
-                `;
+            )
+            .innerHTML =
+                carteira
+                    .map(
+                        (
+                            linha,
+                            index
+                        ) => {
 
-            return;
-
-        }
-
-
-        const html =
-            carteira
-                .map(
-                    (
-                        linha,
-                        index
-                    ) => {
+                            const tipo =
+                                normalizar(
+                                    obter(
+                                        linha,
+                                        ["TIPO"]
+                                    )
+                                );
 
 
-                        const tipo =
-                            normalizar(
-                                obter(
-                                    linha,
-                                    ["TIPO"]
-                                )
-                            );
+                            const ativo =
+                                String(
+                                    obter(
+                                        linha,
+                                        ["ATIVO"]
+                                    ) ||
+                                    ""
+                                );
 
 
-                        const ativo =
-                            String(
-                                obter(
-                                    linha,
-                                    ["ATIVO"]
-                                ) ||
-                                ""
-                            );
+                            const qtd =
+                                numero(
+                                    obter(
+                                        linha,
+                                        ["QTD"]
+                                    )
+                                );
 
 
-                        const qtd =
-                            numero(
-                                obter(
-                                    linha,
-                                    ["QTD"]
-                                )
-                            );
+                            const pm =
+                                numero(
+                                    obter(
+                                        linha,
+                                        [
+                                            "P.M",
+                                            "PM"
+                                        ]
+                                    )
+                                );
 
 
-                        const pm =
-                            numero(
-                                obter(
-                                    linha,
-                                    [
-                                        "P.M",
-                                        "PM"
-                                    ]
-                                )
-                            );
+                            const aplicado =
+                                numero(
+                                    obter(
+                                        linha,
+                                        [
+                                            "VALOR_APLICADO",
+                                            "VALOR APLICADO"
+                                        ]
+                                    )
+                                );
 
 
-                        const aplicado =
-                            numero(
-                                obter(
-                                    linha,
-                                    [
-                                        "VALOR_APLICADO",
-                                        "VALOR APLICADO"
-                                    ]
-                                )
-                            );
+                            const precoAtual =
+                                numero(
+                                    obter(
+                                        linha,
+                                        [
+                                            "PRECO_ATUAL",
+                                            "PREÇO_ATUAL",
+                                            "PRECO ATUAL"
+                                        ]
+                                    )
+                                );
 
 
-                        const precoAtual =
-                            numero(
-                                obter(
-                                    linha,
-                                    [
-                                        "PRECO_ATUAL",
-                                        "PREÇO_ATUAL",
-                                        "PRECO ATUAL"
-                                    ]
-                                )
-                            );
+                            const atual =
+                                numero(
+                                    obter(
+                                        linha,
+                                        [
+                                            "VALOR_ATUAL",
+                                            "VALOR ATUAL"
+                                        ]
+                                    )
+                                );
 
 
-                        const valorAtual =
-                            numero(
-                                obter(
-                                    linha,
-                                    [
-                                        "VALOR_ATUAL",
-                                        "VALOR ATUAL"
-                                    ]
-                                )
-                            );
+                            const resultado =
+                                numero(
+                                    obter(
+                                        linha,
+                                        ["RESULTADO"]
+                                    )
+                                );
 
 
-                        const resultado =
-                            numero(
-                                obter(
-                                    linha,
-                                    ["RESULTADO"]
-                                )
-                            );
+                            const rendimentos =
+                                numero(
+                                    obter(
+                                        linha,
+                                        ["RENDIMENTOS"]
+                                    )
+                                );
 
 
-                        const rendimentosRecebidos =
-                            numero(
-                                obter(
-                                    linha,
-                                    ["RENDIMENTOS"]
-                                )
-                            );
+                            const total =
+                                numero(
+                                    obter(
+                                        linha,
+                                        [
+                                            "RESULTADO_TOTAL",
+                                            "RESULTADO TOTAL"
+                                        ]
+                                    )
+                                );
 
 
-                        const resultadoTotal =
-                            numero(
-                                obter(
-                                    linha,
-                                    [
-                                        "RESULTADO_TOTAL",
-                                        "RESULTADO TOTAL"
-                                    ]
-                                )
-                            );
+                            const rentAtivo =
+                                aplicado
+                                    ?
+                                    resultado /
+                                    aplicado *
+                                    100
+                                    :
+                                    0;
 
 
-                        const historicoAtivo =
-                            rendimentos[
-                                ativo
-                            ] ||
-                            {
-                                total: 0,
-                                pagamentos: 0
-                            };
+                            const rentTotal =
+                                aplicado
+                                    ?
+                                    total /
+                                    aplicado *
+                                    100
+                                    :
+                                    0;
 
 
-                        const rentabilidadeAtivo =
-                            aplicado !== 0
-                                ?
-                                resultado /
-                                aplicado *
-                                100
-                                :
-                                0;
+                            const participacao =
+                                resumo.patrimonio
+                                    ?
+                                    atual /
+                                    resumo.patrimonio *
+                                    100
+                                    :
+                                    0;
 
 
-                        const rentabilidadeTotal =
-                            aplicado !== 0
-                                ?
-                                resultadoTotal /
-                                aplicado *
-                                100
-                                :
-                                0;
+                            const clsResultado =
+                                resultado >= 0
+                                    ?
+                                    "positive"
+                                    :
+                                    "negative";
 
 
-                        const participacao =
-                            resumo.patrimonio !==
-                            0
-                                ?
-                                valorAtual /
-                                resumo.patrimonio *
-                                100
-                                :
-                                0;
+                            const clsTotal =
+                                total >= 0
+                                    ?
+                                    "positive"
+                                    :
+                                    "negative";
 
 
-                        const classeResultado =
-                            resultado >= 0
-                                ?
-                                "positive"
-                                :
-                                "negative";
+                            return `
 
+                                <div
+                                    class="portfolio-item"
+                                    id="ativo-${index}"
+                                >
 
-                        const classeTotal =
-                            resultadoTotal >= 0
-                                ?
-                                "positive"
-                                :
-                                "negative";
+                                    <div class="portfolio-row-main">
 
-
-                        return `
-
-                            <div
-                                class="portfolio-item"
-                                id="portfolio-${index}"
-                            >
-
-
-                                <div class="portfolio-row-main">
-
-
-                                    <button
-                                        class="arrow"
-                                        onclick="
-                                            toggleAtivo(
-                                                'portfolio-${index}'
-                                            )
-                                        "
-                                    >
-                                        ›
-                                    </button>
-
-
-                                    <div>
-
-                                        <span
-                                            class="
-                                                asset-type
-                                                ${
-                                                    tipo ===
-                                                    "FII"
-                                                        ?
-                                                        "fii"
-                                                        :
-                                                        ""
-                                                }
+                                        <button
+                                            class="arrow"
+                                            onclick="
+                                                document
+                                                    .getElementById(
+                                                        'ativo-${index}'
+                                                    )
+                                                    .classList
+                                                    .toggle('open')
                                             "
                                         >
-                                            ${tipo}
-                                        </span>
+                                            ›
+                                        </button>
 
-                                    </div>
-
-
-                                    <div class="portfolio-asset">
-                                        ${ativo}
-                                    </div>
-
-
-                                    <div>
-                                        ${qtd.toLocaleString("pt-BR")}
-                                    </div>
-
-
-                                    <div>
-
-                                        ${
-                                            valoresVisiveis
-                                                ?
-                                                moeda(pm)
-                                                :
-                                                "••••••"
-                                        }
-
-                                    </div>
-
-
-                                    <div>
-
-                                        ${
-                                            valoresVisiveis
-                                                ?
-                                                moeda(aplicado)
-                                                :
-                                                "••••••"
-                                        }
-
-                                    </div>
-
-
-                                    <div>
-
-                                        ${
-                                            valoresVisiveis
-                                                ?
-                                                moeda(valorAtual)
-                                                :
-                                                "••••••"
-                                        }
-
-                                    </div>
-
-
-                                    <div class="${classeResultado}">
-
-                                        ${
-                                            valoresVisiveis
-                                                ?
-                                                moeda(resultado)
-                                                :
-                                                "••••••"
-                                        }
-
-                                    </div>
-
-
-                                    <div class="${classeTotal}">
-
-                                        ${
-                                            valoresVisiveis
-                                                ?
-                                                moeda(resultadoTotal)
-                                                :
-                                                "••••••"
-                                        }
-
-                                    </div>
-
-
-                                </div>
-
-
-                                <div class="portfolio-details">
-
-
-                                    <div class="detail-box">
-
-                                        <div class="detail-label">
-                                            Preço atual
+                                        <div>
+                                            <span class="asset-type">
+                                                ${tipo}
+                                            </span>
                                         </div>
 
-                                        <div class="detail-value">
+                                        <div class="portfolio-asset">
+                                            ${ativo}
+                                        </div>
 
+                                        <div>
+                                            ${qtd.toLocaleString("pt-BR")}
+                                        </div>
+
+                                        <div>
                                             ${
                                                 valoresVisiveis
                                                     ?
-                                                    moeda(precoAtual)
+                                                    moeda(pm)
                                                     :
                                                     "••••••"
                                             }
-
                                         </div>
 
-                                    </div>
-
-
-                                    <div class="detail-box">
-
-                                        <div class="detail-label">
-                                            Ganho/Perda do ativo
+                                        <div>
+                                            ${
+                                                valoresVisiveis
+                                                    ?
+                                                    moeda(aplicado)
+                                                    :
+                                                    "••••••"
+                                            }
                                         </div>
 
-                                        <div
-                                            class="
-                                                detail-value
-                                                ${classeResultado}
-                                            "
-                                        >
+                                        <div>
+                                            ${
+                                                valoresVisiveis
+                                                    ?
+                                                    moeda(atual)
+                                                    :
+                                                    "••••••"
+                                            }
+                                        </div>
 
+                                        <div class="${clsResultado}">
                                             ${
                                                 valoresVisiveis
                                                     ?
@@ -5890,233 +4564,126 @@
                                                     :
                                                     "••••••"
                                             }
-
                                         </div>
 
-                                    </div>
-
-
-                                    <div class="detail-box">
-
-                                        <div class="detail-label">
-                                            Rendimentos recebidos
-                                        </div>
-
-                                        <div class="detail-value positive">
-
+                                        <div class="${clsTotal}">
                                             ${
                                                 valoresVisiveis
                                                     ?
-                                                    moeda(
-                                                        rendimentosRecebidos
-                                                    )
+                                                    moeda(total)
                                                     :
                                                     "••••••"
                                             }
-
                                         </div>
 
                                     </div>
 
 
-                                    <div class="detail-box">
+                                    <div class="portfolio-details">
 
-                                        <div class="detail-label">
-                                            Ganho/Perda total
-                                        </div>
+                                        ${detail(
+                                            "Preço atual",
+                                            valoresVisiveis
+                                                ?
+                                                moeda(precoAtual)
+                                                :
+                                                "••••••"
+                                        )}
 
-                                        <div
-                                            class="
-                                                detail-value
-                                                ${classeTotal}
-                                            "
-                                        >
+                                        ${detail(
+                                            "Ganho/Perda do ativo",
+                                            valoresVisiveis
+                                                ?
+                                                moeda(resultado)
+                                                :
+                                                "••••••",
+                                            clsResultado
+                                        )}
 
-                                            ${
-                                                valoresVisiveis
-                                                    ?
-                                                    moeda(
-                                                        resultadoTotal
-                                                    )
-                                                    :
-                                                    "••••••"
-                                            }
+                                        ${detail(
+                                            "Rendimentos recebidos",
+                                            valoresVisiveis
+                                                ?
+                                                moeda(rendimentos)
+                                                :
+                                                "••••••",
+                                            "positive"
+                                        )}
 
-                                        </div>
+                                        ${detail(
+                                            "Ganho/Perda total",
+                                            valoresVisiveis
+                                                ?
+                                                moeda(total)
+                                                :
+                                                "••••••",
+                                            clsTotal
+                                        )}
 
-                                    </div>
+                                        ${detail(
+                                            "Rentabilidade do ativo",
+                                            percentual(rentAtivo),
+                                            clsResultado
+                                        )}
 
+                                        ${detail(
+                                            "Rentabilidade total",
+                                            percentual(rentTotal),
+                                            clsTotal
+                                        )}
 
-                                    <div class="detail-box">
+                                        ${detail(
+                                            "Participação na carteira",
+                                            percentual(participacao)
+                                        )}
 
-                                        <div class="detail-label">
-                                            Rentabilidade do ativo
-                                        </div>
-
-                                        <div
-                                            class="
-                                                detail-value
-                                                ${classeResultado}
-                                            "
-                                        >
-
-                                            ${
-                                                percentual(
-                                                    rentabilidadeAtivo
-                                                )
-                                            }
-
-                                        </div>
-
-                                    </div>
-
-
-                                    <div class="detail-box">
-
-                                        <div class="detail-label">
-                                            Rentabilidade total
-                                        </div>
-
-                                        <div
-                                            class="
-                                                detail-value
-                                                ${classeTotal}
-                                            "
-                                        >
-
-                                            ${
-                                                percentual(
-                                                    rentabilidadeTotal
-                                                )
-                                            }
-
-                                        </div>
+                                        ${detail(
+                                            "Pagamentos recebidos",
+                                            dadosAtivo[
+                                                ativo
+                                            ]?.pagamentos ||
+                                            0
+                                        )}
 
                                     </div>
-
-
-                                    <div class="detail-box">
-
-                                        <div class="detail-label">
-                                            Participação na carteira
-                                        </div>
-
-                                        <div class="detail-value">
-
-                                            ${
-                                                percentual(
-                                                    participacao
-                                                )
-                                            }
-
-                                        </div>
-
-                                    </div>
-
-
-                                    <div class="detail-box">
-
-                                        <div class="detail-label">
-                                            Pagamentos recebidos
-                                        </div>
-
-                                        <div class="detail-value">
-
-                                            ${
-                                                historicoAtivo
-                                                    .pagamentos
-                                            }
-
-                                        </div>
-
-                                    </div>
-
 
                                 </div>
 
+                            `;
 
-                            </div>
-
-                        `;
-
-
-                    }
-                )
-                .join("");
-
-
-        document.getElementById(
-            "portfolio"
-        ).innerHTML =
-            html;
-
+                        }
+                    )
+                    .join("");
 
     }
 
 
-    function toggleAtivo(
-        id
+    function detail(
+        label,
+        value,
+        classe = ""
     ) {
 
+        return `
 
-        document
-            .getElementById(
-                id
-            )
-            .classList
-            .toggle("open");
+            <div class="detail-box">
 
+                <div class="detail-label">
+                    ${label}
+                </div>
 
-    }
+                <div class="detail-value ${classe}">
+                    ${value}
+                </div>
 
+            </div>
 
-    function alternarValores() {
-
-
-        valoresVisiveis =
-            !valoresVisiveis;
-
-
-        document.getElementById(
-            "btnEye"
-        ).textContent =
-            valoresVisiveis
-                ?
-                "👁"
-                :
-                "◉";
-
-
-        document.getElementById(
-            "btnEye"
-        ).title =
-            valoresVisiveis
-                ?
-                "Ocultar valores"
-                :
-                "Mostrar valores";
-
-
-        renderResumo();
-
-        renderComparativoAno();
-
-        renderRendaCarteira();
-
-        renderAno();
-
-        renderMes();
-
-        renderRanking();
-
-        renderCarteira();
-
+        `;
 
     }
 
 
     function atualizarDashboard() {
-
 
         configurarFiltroAno();
 
@@ -6134,18 +4701,7 @@
 
         renderCarteira();
 
-
     }
-
-
-    document
-        .getElementById(
-            "btnEye"
-        )
-        .addEventListener(
-            "click",
-            alternarValores
-        );
 
 
     document
@@ -6155,6 +4711,23 @@
         .addEventListener(
             "click",
             carregarDados
+        );
+
+
+    document
+        .getElementById(
+            "btnEye"
+        )
+        .addEventListener(
+            "click",
+            () => {
+
+                valoresVisiveis =
+                    !valoresVisiveis;
+
+                atualizarDashboard();
+
+            }
         );
 
 
@@ -6176,13 +4749,10 @@
             "click",
             () => {
 
-
                 rankingExpandido =
                     !rankingExpandido;
 
-
                 renderRanking();
-
 
             }
         );
@@ -6195,11 +4765,9 @@
         .forEach(
             botao => {
 
-
                 botao.addEventListener(
                     "click",
                     () => {
-
 
                         document
                             .querySelectorAll(
@@ -6207,24 +4775,17 @@
                             )
                             .forEach(
                                 item =>
-                                    item
-                                        .classList
-                                        .remove(
-                                            "active"
-                                        )
+                                    item.classList
+                                        .remove("active")
                             );
 
 
-                        botao
-                            .classList
-                            .add(
-                                "active"
-                            );
+                        botao.classList
+                            .add("active");
 
 
                         filtroRanking =
-                            botao
-                                .dataset
+                            botao.dataset
                                 .ranking;
 
 
@@ -6234,10 +4795,8 @@
 
                         renderRanking();
 
-
                     }
                 );
-
 
             }
         );
@@ -6250,11 +4809,9 @@
         .forEach(
             botao => {
 
-
                 botao.addEventListener(
                     "click",
                     () => {
-
 
                         document
                             .querySelectorAll(
@@ -6262,40 +4819,30 @@
                             )
                             .forEach(
                                 item =>
-                                    item
-                                        .classList
-                                        .remove(
-                                            "active"
-                                        )
+                                    item.classList
+                                        .remove("active")
                             );
 
 
-                        botao
-                            .classList
-                            .add(
-                                "active"
-                            );
+                        botao.classList
+                            .add("active");
 
 
                         filtroCarteira =
-                            botao
-                                .dataset
+                            botao.dataset
                                 .carteira;
 
 
                         renderCarteira();
 
-
                     }
                 );
-
 
             }
         );
 
 
-    carregarDados();
-
+    verificarLogin();
 
 </script>
 
